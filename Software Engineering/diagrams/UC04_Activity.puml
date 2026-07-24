@@ -1,0 +1,55 @@
+@startuml UC04_StartAutoMode_Activity
+
+|User|
+start
+:Tap "Start" button\n(≤3 taps from home screen);
+
+|App / Cloud|
+if (Cloud available?) then (no)
+  :Display error:\n"Cloud unavailable"\nwithin 3 seconds;
+  stop
+else (yes)
+endif
+:Send "start auto"\ncommand to cloud;
+
+if (Robot reachable?) then (no)
+  :Return delivery failure;
+  :Display error:\n"Robot unreachable"\nwithin 3 seconds;
+  stop
+else (yes)
+endif
+
+if (Robot already\nin AUTO_MODE?) then (yes)
+  :Return current status;
+  :Display current\nstatus — no change;
+  stop
+else (no)
+endif
+:Relay command\nto robot firmware;
+
+|Robot Firmware|
+if (Battery sufficient?) then (no)
+  :Send low-battery\nstatus to cloud;
+
+  |App / Cloud|
+  :Display:\n"Battery low —\nrobot returning to dock";
+  stop
+else (yes)
+endif
+:Transition to AUTO_MODE;
+:Start cleaning\nand SLAM mapping;
+
+while (Running?) is (yes)
+  :Send status + map updates\nto cloud (every ≤5 seconds);
+
+  |App / Cloud|
+  :Receive status\nand map data;
+  :Display live map\nwith robot position;
+  :Show: "Auto Mode — Cleaning";
+endwhile (stop command received)
+
+|App / Cloud|
+:Update status display;
+stop
+
+@enduml

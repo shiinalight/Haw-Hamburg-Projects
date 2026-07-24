@@ -1,0 +1,121 @@
+@startuml RobotApp_UCDiagram_Final
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor lightyellow
+  BorderColor orange
+  ArrowColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+
+' ── ACTORS ────────────────────────────────────────────────────────────────
+actor "User" as User
+actor "Cloud\nService" as Cloud
+actor "Robot Firmware\n(Team B)" as Robot
+
+' ── SYSTEM BOUNDARY ───────────────────────────────────────────────────────
+rectangle "Robot App System" {
+
+  ' ── REGISTRATION & LOGIN CHAIN (right side, top to bottom) ──────────────
+  usecase "UC-01\nRegisterWithCloud" as UC01
+  usecase "UC-02\nLoginToApp" as UC02
+  usecase "UC-03\nDiscoverRobot" as UC03
+
+  ' ── CENTRAL UC ──────────────────────────────────────────────────────────
+  usecase "UC-08\nViewLiveMap" as UC08
+
+  ' ── COMMANDS (top area) ─────────────────────────────────────────────────
+  usecase "UC-04\nStartAutoMode" as UC04
+  usecase "UC-07\nReturnToHome" as UC07
+
+  ' ── MAP-DEPENDENT UCs (left area) ───────────────────────────────────────
+  usecase "UC-09\nStartRoomMode" as UC09
+  usecase "UC-10\nDefineCleaningRegion" as UC10
+  usecase "UC-11\nScheduleJob" as UC11
+  usecase "UC-13\nViewVoiceCommandStatus" as UC13
+
+  ' ── STANDALONE UCs ──────────────────────────────────────────────────────
+  usecase "UC-05\nPauseOperation" as UC05
+  usecase "UC-06\nResumeOperation" as UC06
+  usecase "UC-12\nViewJobHistory" as UC12
+
+  ' ── NOTIFICATION (bottom) ───────────────────────────────────────────────
+  usecase "UC-14\nReceiveNotification" as UC14
+}
+
+' ── USER ASSOCIATIONS ─────────────────────────────────────────────────────
+User --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC06
+User --> UC07
+User --> UC08
+User --> UC09
+User --> UC10
+User --> UC11
+User --> UC12
+
+' ── CLOUD ASSOCIATIONS ────────────────────────────────────────────────────
+' Only where cloud has direct meaningful role
+Cloud --> UC01
+Cloud --> UC03
+Cloud --> UC08
+Cloud --> UC14
+
+' ── ROBOT FIRMWARE ASSOCIATIONS ───────────────────────────────────────────
+' Robot sends map data and voice status — no cloud for voice
+Robot --> UC08
+Robot --> UC13
+
+' ── INCLUDE RELATIONSHIPS ─────────────────────────────────────────────────
+' Arrow: FROM the depending UC TO the required UC
+' Meaning: the base UC cannot run without the included UC
+
+UC02 ..> UC01 : "<<include>>"
+' Login always requires registration to exist first
+
+UC03 ..> UC02 : "<<include>>"
+' DiscoverRobot always requires being logged in first
+
+UC08 ..> UC02 : "<<include>>"
+' ViewLiveMap always requires being logged in first
+
+UC09 ..> UC08 : "<<include>>"
+' StartRoomMode always requires seeing the map first
+
+UC10 ..> UC08 : "<<include>>"
+' DefineCleaningRegion always requires seeing the map first
+
+UC11 ..> UC08 : "<<include>>"
+' ScheduleJob always requires seeing the map first
+
+UC13 ..> UC08 : "<<include>>"
+' ViewVoiceCommandStatus is always shown as part of the map screen
+
+' ── EXTEND RELATIONSHIPS ──────────────────────────────────────────────────
+' Arrow: FROM the extending UC TO the base UC
+' Meaning: sometimes happens on top of the base UC, under certain conditions
+
+UC14 ..> UC04 : "<<extend>>"
+' Notification SOMETIMES fires during StartAutoMode
+' Condition: job completes or error occurs during cleaning
+
+UC14 ..> UC07 : "<<extend>>"
+' Notification SOMETIMES fires during ReturnToHome
+' Condition: robot successfully docks or fails to dock
+
+' ── NOTE FOR VOICE FEATURE ────────────────────────────────────────────────
+note right of UC13
+  Unique feature — no cloud required.
+  Robot processes voice on-board
+  (hardware mic + firmware).
+  App receives status passively
+  via regular WIFI update.
+end note
+
+@enduml
