@@ -1,0 +1,166 @@
+@startuml Robot_App_System_UC_Diagram
+' ═══════════════════════════════════════════════
+' Robot App System — Use Case Diagram
+' Author : Danny G
+' Layout : top-down, grouped by concern
+' ═══════════════════════════════════════════════
+
+top to bottom direction
+
+' ── Global style ────────────────────────────────
+skinparam DefaultFontName Arial
+skinparam DefaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam linetype ortho
+
+skinparam rectangle {
+  BackgroundColor #E8F5E9
+  BorderColor     #4CAF50
+  BorderThickness 2
+  FontColor       #2E7D32
+  FontStyle       Bold
+  FontSize        14
+}
+
+skinparam usecase {
+  BorderThickness 1.5
+  FontSize        11
+
+  ' Authentication chain
+  BackgroundColor<< auth >>         #E3F2FD
+  BorderColor<< auth >>             #1976D2
+  FontColor<< auth >>               #0D47A1
+
+  ' User operations
+  BackgroundColor<< operation >>    #FFF8E1
+  BorderColor<< operation >>        #F9A825
+  FontColor<< operation >>          #5D4037
+
+  ' Notification
+  BackgroundColor<< notification >> #FCE4EC
+  BorderColor<< notification >>     #C2185B
+  FontColor<< notification >>       #880E4F
+}
+
+skinparam actor {
+  FontStyle Bold
+  FontSize  12
+  BorderColor #333333
+  BackgroundColor #FFFFFF
+}
+
+' Include = blue dashed, Extend = orange dashed
+skinparam arrow {
+  FontName  Arial
+  FontSize  10
+  Color     #555555
+}
+
+' ── Actors (outside boundary) ───────────────────
+actor "User"                    as User
+actor "Cloud Service"           as Cloud    #E8F5E9
+actor "Robot Firmware\n(Team B)" as RobotFW #E8F5E9
+
+' ── System boundary ─────────────────────────────
+rectangle "Robot App System" {
+
+  ' ── AUTH CHAIN ──────────────────────────────
+  package "Authentication & Setup" <<Rectangle>> #DDEEFF {
+    usecase "UC-01\nRegister with cloud" << auth >>  as UC01
+    usecase "UC-02\nLogin to app"        << auth >>  as UC02
+    usecase "UC-03\nDiscover robot"      << auth >>  as UC03
+  }
+
+  ' ── CLEANING OPERATIONS ─────────────────────
+  package "Cleaning Operations" <<Rectangle>> #FFFFF0 {
+    usecase "UC-04\nStart auto mode"         << operation >> as UC04
+    usecase "UC-09\nStart room mode"         << operation >> as UC09
+    usecase "UC-10\nDefine cleaning region"  << operation >> as UC10
+    usecase "UC-11\nSchedule job"            << operation >> as UC11
+  }
+
+  ' ── ROBOT CONTROL ───────────────────────────
+  package "Robot Control" <<Rectangle>> #FFFFF0 {
+    usecase "UC-05\nPause operation"  << operation >> as UC05
+    usecase "UC-06\nResume operation" << operation >> as UC06
+    usecase "UC-07\nReturn to home"   << operation >> as UC07
+  }
+
+  ' ── MAP & HISTORY ───────────────────────────
+  package "Monitoring & History" <<Rectangle>> #FFFFF0 {
+    usecase "UC-08\nView live map"        << operation >> as UC08
+    usecase "UC-12\nView job history"     << operation >> as UC12
+    usecase "UC-13\nView voice cmd status"<< operation >> as UC13
+  }
+
+  ' ── NOTIFICATIONS ───────────────────────────
+  package "Notifications" <<Rectangle>> #FFF0F3 {
+    usecase "UC-14\nReceive notification" << notification >> as UC14
+  }
+
+}
+
+' ═══════════════════════════════════════════════
+' ACTOR ASSOCIATIONS
+' ═══════════════════════════════════════════════
+
+' User initiates all yellow + auth
+User --> UC01 : registers
+User --> UC02 : logs in
+User --> UC03 : searches for robot
+User --> UC04
+User --> UC05
+User --> UC06
+User --> UC07
+User --> UC08
+User --> UC09
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+
+' Cloud handles registration & pushes notifications
+Cloud --> UC01 : processes registration
+Cloud --> UC14 : pushes notification
+
+' Robot Firmware responds to discovery & streams map
+RobotFW --> UC03 : responds to discovery
+RobotFW --> UC08 : streams map data
+
+' ═══════════════════════════════════════════════
+' INCLUDE RELATIONSHIPS
+' ═══════════════════════════════════════════════
+
+' Authentication chain
+UC01 .down.> UC02 : <<include>>
+UC02 .down.> UC03 : <<include>>
+
+' Map is required for these operations
+UC09 .right.> UC08 : <<include>>
+UC10 .right.> UC08 : <<include>>
+UC11 .right.> UC08 : <<include>>
+UC12 .right.> UC08 : <<include>>
+
+' ═══════════════════════════════════════════════
+' EXTEND RELATIONSHIPS
+' ═══════════════════════════════════════════════
+
+' Notification fires when job completes or robot errors
+UC14 .up.> UC04 : <<extend>>
+UC14 .up.> UC07 : <<extend>>
+UC14 .up.> UC09 : <<extend>>
+UC14 .up.> UC11 : <<extend>>
+
+' ── Legend note ──────────────────────────────
+note as Legend
+  <b>Legend</b>
+  <color:#1976D2>Blue</color>  = Authentication / infrastructure
+  <color:#F9A825>Yellow</color> = User operations
+  <color:#C2185B>Pink</color>   = System-triggered events
+  ---
+  <b>- - -></b>  <<include>>  mandatory dependency
+  <b>- - -></b>  <<extend>>   optional / conditional
+end note
+
+@enduml

@@ -1,0 +1,48 @@
+@startuml UC03_DiscoverRobot_Activity
+
+|User|
+start
+:Open app after registration;
+:Tap "Add Robot";
+
+|App|
+:Scan local WIFI network\nfor available robots;
+
+if (Robots found?) then (no)
+  :Display:\n"No robots found.\nCheck robot power and WIFI";
+
+  |User|
+  :Power on robot /\nfix WIFI connection;
+  :Tap "Retry";
+
+  |App|
+  :Scan local WIFI\nfor robots;
+else (yes)
+endif
+
+:Display list of\ndiscovered robots;
+
+|User|
+:Select robot from list;
+
+|App|
+:Send robot ID +\nuser account to cloud;
+
+|Cloud Service|
+if (Cloud available?) then (no)
+  :Return error to app;
+
+  |App|
+  :Display:\n"Could not reach cloud.\nTry again later.";
+  stop
+else (yes)
+  :Register robot–account\nassociation permanently;
+  :Confirm pairing to app;
+endif
+
+|App|
+:Display:\n"Robot linked successfully";
+:Navigate to\nmain control screen;
+stop
+
+@enduml
