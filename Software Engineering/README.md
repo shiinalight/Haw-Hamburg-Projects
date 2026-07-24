@@ -3,10 +3,15 @@
 This folder contains my Software Engineering coursework artifacts.
 
 Included content:
+
 - App
+- Lab2
 - Lab3
 - Lab4_Nooshin
 - Lab5_Nooshin
+
+Lab2 contains:
+
 - diagrams
 - Prototype
 - Lab2report.md
