@@ -9,6 +9,7 @@ Included content:
 - Lab3
 - Lab4_Nooshin
 - Lab5_Nooshin
+- Lab6_Nooshin
 
 Lab2 contains:
 
