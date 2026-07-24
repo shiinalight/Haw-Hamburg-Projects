@@ -1,0 +1,8 @@
+#BlueJ class context
+comment0.target=RobotStatusDTO
+comment0.text=\n\ Serializable\ transport\ object\ for\ robot\ status\ snapshots.\n
+comment1.params=mode\ batteryLevel\ positionX\ positionY\ activeError\ lastVoiceCommand\ lastVoiceTimestamp\ notificationMessage
+comment1.target=RobotStatusDTO(RobotStatusDTO.RobotMode,\ int,\ double,\ double,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String)
+comment2.params=
+comment2.target=java.lang.String\ toString()
+numComments=3

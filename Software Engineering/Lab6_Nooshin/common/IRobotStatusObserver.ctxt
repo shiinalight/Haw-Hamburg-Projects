@@ -1,0 +1,6 @@
+#BlueJ class context
+comment0.target=IRobotStatusObserver
+comment0.text=\n\ Robot-to-App\ callback\ contract\ for\ JMS-based\ distribution.\n
+comment1.params=snapshot
+comment1.target=void\ update(serobjs.RobotStatusDTO)
+numComments=2

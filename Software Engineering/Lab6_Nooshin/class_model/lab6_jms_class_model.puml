@@ -1,0 +1,49 @@
+@startuml
+title Lab 6 JMS Distributed UC Cluster - Nooshin
+
+package "client" {
+  class Caller
+  class MapScreenClient
+  class NotificationHandlerClient
+}
+
+package "common" {
+  interface IRobotStatusObservable
+  interface IRobotStatusObserver
+  enum MessageKeys
+}
+
+package "serobjs" {
+  class RobotStatusDTO
+}
+
+package "server" {
+  class Responder
+}
+
+IRobotStatusObservable <|.. Caller
+IRobotStatusObservable <|.. Responder
+IRobotStatusObserver <|.. MapScreenClient
+IRobotStatusObserver <|.. NotificationHandlerClient
+
+Caller ..> MessageKeys
+Caller ..> RobotStatusDTO
+Caller --> MapScreenClient
+Caller --> NotificationHandlerClient
+
+Responder ..> MessageKeys
+Responder ..> RobotStatusDTO
+
+note right of Caller
+Explicit JMS proxy on App side.
+Creates callback queue and dispatches
+incoming STATUS_UPDATE messages.
+end note
+
+note right of Responder
+Robot-side message listener.
+One consumer per MessageKeys value.
+Pushes DTO snapshots to callback queues.
+end note
+
+@enduml
