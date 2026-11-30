@@ -4,7 +4,7 @@ Frequency responses, cut-off frequencies and Bode diagrams of the RC and RLC cir
 
 **Script:** [`SS1_Lab4.m`](SS1_Lab4.m)
 
-Component values: $R = 10~\Omega$, $C = 10~\text{mF}$, $L = 100~\text{mH}$, $\tau = RC = 0.1~\text{s}$.
+Component values: $R = 10\ \Omega$, $C = 10\ \text{mF}$, $L = 100\ \text{mH}$, $\tau = RC = 0.1\ \text{s}$.
 
 ## a) Frequency response, amplitude and phase spectrum
 
@@ -28,7 +28,7 @@ H_2(j\omega) = \frac{1}{1 - \omega^2 LC + j\omega RC}, \qquad |H_2(j\omega)| = \
 
 The cut-off frequency is defined by $|H(j\omega_c)| = \frac{1}{\sqrt 2}$, i.e. −3 dB.
 
-**System 1:** $\omega_{c,1} = \frac{1}{\tau} = 10~\text{rad/s}$. Above $\omega_c$ the magnitude falls at −20 dB/decade, and the phase goes from 0° to −90°.
+**System 1:** $\omega_{c,1} = \frac{1}{\tau} = 10\ \text{rad/s}$. Above $\omega_c$ the magnitude falls at −20 dB/decade, and the phase goes from 0° to −90°.
 
 **System 2:** setting $(1 - \omega^2 LC)^2 + (\omega RC)^2 = 2$ and substituting $u = \omega^2$ gives
 
@@ -63,7 +63,7 @@ To turn the RC low-pass into a high-pass, take the output across the **resistor*
 H_{HP}(s) = \frac{\tau s}{\tau s + 1}, \qquad |H_{HP}(j\omega)| = \frac{\omega\tau}{\sqrt{1 + (\omega\tau)^2}}, \qquad \varphi_{HP}(\omega) = 90^\circ - \arctan(\omega\tau)
 ```
 
-The denominator is unchanged, so the cut-off frequency stays at $\omega_c = 1/\tau = 10~\text{rad/s}$. There the damping is −3.01 dB and the phase is +45°. Below $\omega_c$ the magnitude rises at +20 dB/decade.
+The denominator is unchanged, so the cut-off frequency stays at $\omega_c = 1/\tau = 10\ \text{rad/s}$. There the damping is −3.01 dB and the phase is +45°. Below $\omega_c$ the magnitude rises at +20 dB/decade.
 
 ![Bode diagram of the high-pass](fig3_bode_system1_highpass.svg)
 
@@ -75,11 +75,11 @@ Resonance appears when the damping is low, so $R$ is reduced to **1 Ω** while $
 Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \sqrt{10} \approx 3.16, \qquad \omega_r = \frac{1}{\sqrt{LC}} = 31.6\,\text{rad/s}
 ```
 
-At $\omega_r$ the gain is $|H_2(j\omega_r)| = \frac{1}{\omega_r RC} = Q$, i.e. $20\log_{10} Q = 10.0~\text{dB}$. The actual peak is slightly lower in frequency, at $\omega_r\sqrt{1 - \frac{1}{2Q^2}} \approx 30.8~\text{rad/s}$, with 10.1 dB. The Bode diagram confirms this.
+At $\omega_r$ the gain is $|H_2(j\omega_r)| = \frac{1}{\omega_r RC} = Q$, i.e. $20\log_{10} Q = 10.0\ \text{dB}$. The actual peak is slightly lower in frequency, at $\omega_r\sqrt{1 - \frac{1}{2Q^2}} \approx 30.8\ \text{rad/s}$, with 10.1 dB. The Bode diagram confirms this.
 
 ![Bode diagram of System 2 with resonance](fig4_bode_system2_resonance.svg)
 
-With the original $R = 10~\Omega$, $Q = 0.32$. A peak only exists for $Q > \frac{1}{\sqrt 2}$, i.e. $R < \sqrt{2L/C} = 4.47~\Omega$.
+With the original $R = 10\ \Omega$, $Q = 0.32$. A peak only exists for $Q > \frac{1}{\sqrt 2}$, i.e. $R < \sqrt{2L/C} = 4.47\ \Omega$.
 
 ![Original vs. resonant System 2](fig5_bode_comparison_system2.svg)
 
