@@ -16,6 +16,6 @@ All four labs use the same two circuits, analysed with a different tool each tim
 
 Each lab folder contains the MATLAB script and a README with the analytical solution, the figures and a short explanation.
 
-**Component values (Labs 2–4):** $R = 10~\Omega$, $C = 10~\text{mF}$, $L = 100~\text{mH}$. Lab 1 uses normalized values ($\tau = 1$).
+**Component values (Labs 2–4):** $R = 10\ \Omega$, $C = 10\ \text{mF}$, $L = 100\ \text{mH}$. Lab 1 uses normalized values ($\tau = 1$).
 
 **Running the scripts:** MATLAB with the Control System Toolbox (Labs 2–4). Each script is self-contained.
