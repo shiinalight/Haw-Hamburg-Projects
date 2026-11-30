@@ -4,7 +4,7 @@ Transfer functions, poles and stability of the RC and RLC circuits, a feedback c
 
 **Script:** [`SS1_Lab3.m`](SS1_Lab3.m)
 
-Component values: $R = 10~\Omega$, $C = 10~\text{mF}$, $L = 100~\text{mH}$, $\tau = RC = 0.1~\text{s}$.
+Component values: $R = 10\ \Omega$, $C = 10\ \text{mF}$, $L = 100\ \text{mH}$, $\tau = RC = 0.1\ \text{s}$.
 
 ## a) Transfer functions
 
@@ -62,7 +62,7 @@ With the given values:
 H_{comb}(s) = \frac{0.001\,s^2 + 0.1\,s + 1}{0.0001\,s^3 + 0.011\,s^2 + 0.2\,s + 2}
 ```
 
-Its poles are $-90.3$ and $-9.85 \pm j~11.2\ \text{s}^{-1}$. The complex pair explains the small overshoot below.
+Its poles are $-90.3$ and $-9.85 \pm j\ 11.2\ \text{s}^{-1}$. The complex pair explains the small overshoot below.
 
 ## f) Combination system in MATLAB (`feedback()`)
 
@@ -90,7 +90,7 @@ y(0) = \lim_{s\to\infty} s\,Y_\sigma(s) = \lim_{s\to\infty} H_{comb}(s) = 0 \qua
 y(\infty) = \lim_{s\to 0} s\,Y_\sigma(s) = H_{comb}(0) = \frac{1}{2}
 ```
 
-The final value theorem applies because all poles are in the left half-plane. The initial value theorem applied to the impulse response gives $h(0^+) = \lim_{s\to\infty} s~H_{comb}(s) = \frac{0.001}{0.0001} = 10 = \frac{1}{\tau}$. This matches the start of the impulse response above.
+The final value theorem applies because all poles are in the left half-plane. The initial value theorem applied to the impulse response gives $h(0^+) = \lim_{s\to\infty} s\ H_{comb}(s) = \frac{0.001}{0.0001} = 10 = \frac{1}{\tau}$. This matches the start of the impulse response above.
 
 ## i) Final value of 1/3
 
