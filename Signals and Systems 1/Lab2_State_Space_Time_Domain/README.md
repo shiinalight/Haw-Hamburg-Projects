@@ -8,14 +8,14 @@ State-space models of the RC low-pass (1st order) and the RLC resonant circuit (
 
 | | Differential equation | Parameters |
 |---|---|---|
-| System 1: RC low-pass | $\tau~\dot y + y = x$ | $\tau = RC$ |
-| System 2: RLC circuit | $\frac{1}{\omega_r^2}~\ddot y + \tau~\dot y + y = x$ | $\tau = RC$, $\omega_r^2 = \frac{1}{LC}$ |
+| System 1: RC low-pass | $\tau\ \dot y + y = x$ | $\tau = RC$ |
+| System 2: RLC circuit | $\frac{1}{\omega_r^2}\ \ddot y + \tau\ \dot y + y = x$ | $\tau = RC$, $\omega_r^2 = \frac{1}{LC}$ |
 
-with $x = U_{in}$, $y = U_{out}$ and component values $R = 10~\Omega$, $C = 10~\text{mF}$, $L = 100~\text{mH}$. This gives $\tau = 0.1~\text{s}$ and $\omega_r = 31.62~\text{rad/s}$.
+with $x = U_{in}$, $y = U_{out}$ and component values $R = 10\ \Omega$, $C = 10\ \text{mF}$, $L = 100\ \text{mH}$. This gives $\tau = 0.1\ \text{s}$ and $\omega_r = 31.62\ \text{rad/s}$.
 
 ## a) State-space representations
 
-Standard form: $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{b}~u$, $~y = \mathbf{c}^T\mathbf{x} + d~u$
+Standard form: $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{b}\ u$ and $y = \mathbf{c}^T\mathbf{x} + d\ u$
 
 **System 1:** the capacitor voltage is the state, $x_1 = U_{out}$.
 
@@ -27,7 +27,7 @@ Standard form: $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{b}~u$, $~y = \
 A = -\tfrac{1}{RC},\quad b = \tfrac{1}{RC},\quad c = 1,\quad d = 0
 ```
 
-**System 2:** the states are the inductor current and the capacitor voltage, $\mathbf{x} = [I,\ U_C]^T$. From $U_{in} = RI + L\dot I + U_C$ and $C~\dot U_C = I$:
+**System 2:** the states are the inductor current and the capacitor voltage, $\mathbf{x} = [I,\ U_C]^T$. From $U_{in} = RI + L\dot I + U_C$ and $C\ \dot U_C = I$:
 
 ```math
 \begin{bmatrix}\dot I \\ \dot U_C\end{bmatrix} = \begin{bmatrix}-\frac{R}{L} & -\frac{1}{L} \\ \frac{1}{C} & 0\end{bmatrix}\begin{bmatrix}I \\ U_C\end{bmatrix} + \begin{bmatrix}\frac{1}{L} \\ 0\end{bmatrix}U_{in}, \qquad y = \begin{bmatrix}0 & 1\end{bmatrix}\begin{bmatrix}I \\ U_C\end{bmatrix}
@@ -55,14 +55,14 @@ A = -\tfrac{1}{RC},\quad b = \tfrac{1}{RC},\quad c = 1,\quad d = 0
 
 So oscillations need a small $R$, a large $L$ or a small $C$.
 
-- With $R = 10~\Omega$: $\delta = 50 > \omega_r = 31.6$, so there are no oscillations.
-- With $R = 1~\Omega$: $\delta = 5$, and the poles are $s = -5 \pm j~31.2$. The response oscillates at about 31 rad/s (period ≈ 0.2 s) inside an $e^{-5t}$ envelope.
+- With $R = 10\ \Omega$: $\delta = 50 > \omega_r = 31.6$, so there are no oscillations.
+- With $R = 1\ \Omega$: $\delta = 5$, and the poles are $s = -5 \pm j\ 31.2$. The response oscillates at about 31 rad/s (period ≈ 0.2 s) inside an $e^{-5t}$ envelope.
 
 ![Oscillating RLC responses for R = 1 Ω](fig3_rlc_oscillation_R1.svg)
 
 ## f) Arbitrary input with `lsim()`
 
-A rectangular pulse ($U_0 = 1$, $T = 0.2~\text{s}$) is fed to both systems.
+A rectangular pulse ($U_0 = 1$, $T = 0.2\ \text{s}$) is fed to both systems.
 
 ![Rectangular input and both outputs](fig4_lsim_rectangular_input.svg)
 
