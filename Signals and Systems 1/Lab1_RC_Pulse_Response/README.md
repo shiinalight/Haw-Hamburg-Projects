@@ -8,25 +8,35 @@ Output of a first-order RC low-pass for a step, a delayed step and a rectangular
 
 The RC low-pass with $\tau = RC$ is described by
 
-$$\tau\,\dot U_{out}(t) + U_{out}(t) = U_{in}(t)$$
+```math
+\tau\,\dot U_{out}(t) + U_{out}(t) = U_{in}(t)
+```
 
 and, for an initially uncharged capacitor,
 
-$$U_{out}(t) = \frac{1}{\tau}\int_{-\infty}^{t} U_{in}(t')\,e^{t'/\tau}\,dt' \cdot e^{-t/\tau}.$$
+```math
+U_{out}(t) = \frac{1}{\tau}\int_{-\infty}^{t} U_{in}(t')\,e^{t'/\tau}\,dt' \cdot e^{-t/\tau}.
+```
 
 ## Analytical solution (a–c)
 
 **a) Unit step** $U_{in}(t) = \sigma(t)$:
 
-$$U_{out}(t) = \left(1 - e^{-t/\tau}\right)\sigma(t)$$
+```math
+U_{out}(t) = \left(1 - e^{-t/\tau}\right)\sigma(t)
+```
 
 **b) Delayed step** $U_{in}(t) = \sigma(t - t_0)$. By time invariance, the output is shifted by the same delay:
 
-$$U_{out}(t) = \left(1 - e^{-(t - t_0)/\tau}\right)\sigma(t - t_0)$$
+```math
+U_{out}(t) = \left(1 - e^{-(t - t_0)/\tau}\right)\sigma(t - t_0)
+```
 
 **c) Rectangular pulse** $U_{in}(t) = U_0\left[\sigma(t) - \sigma(t - T)\right]$. By linearity (superposition of a) and b)):
 
-$$U_{out}(t) = U_0\left[\left(1 - e^{-t/\tau}\right)\sigma(t) - \left(1 - e^{-(t-T)/\tau}\right)\sigma(t-T)\right]$$
+```math
+U_{out}(t) = U_0\left[\left(1 - e^{-t/\tau}\right)\sigma(t) - \left(1 - e^{-(t-T)/\tau}\right)\sigma(t-T)\right]
+```
 
 Piecewise:
 
@@ -54,7 +64,9 @@ The output peaks at $t = T$ with value $n\left(1 - e^{-1/n}\right)$. This rises 
 
 **Limit for $n \to \infty$:** the pulse becomes the Dirac impulse $\delta(t)$, so the output converges to the impulse response of the RC low-pass:
 
-$$h(t) = \frac{1}{\tau}\,e^{-t/\tau}\,\sigma(t)$$
+```math
+h(t) = \frac{1}{\tau}\,e^{-t/\tau}\,\sigma(t)
+```
 
 This is the black curve in the plot.
 
