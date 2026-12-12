@@ -1,0 +1,27 @@
+# HAW Hamburg – Course Labs and Projects
+
+Labs, reports and projects from my Bachelor of Science in **Information Engineering** at the Hamburg University of Applied Sciences (HAW Hamburg).
+Each folder is one course.
+
+## Hardware, electronics and signals
+
+| Course | What's inside |
+|---|---|
+| [Electrical Engineering 1](Electrical%20Engineering%201) | Lab reports: circuit measurements, Wheatstone bridge and non-linear characteristics, reactive power compensation |
+| [Electronics 1](Electronics%201) | Lab reports: RLC circuits, diode and transistor measurements |
+| [Signals and Systems 1](Signals%20and%20Systems%201) | Four MATLAB labs on an RC low-pass and an RLC resonant circuit: pulse response, state space, transfer functions, Bode plots |
+| [Digital Signal Processing](Digital%20Signal%20Processing) | Lab report: radix-2 FFT and a real-time spectrum analyser |
+| [Digital Communications](Digital%20Communications) | Lab reports for the Digital Communication Systems lab |
+
+## Software
+
+| Course | What's inside |
+|---|---|
+| [Software Construction 1 – C](Software%20Construction%201-%20C) | C exercises from labs 2 and 3 |
+| [Software Construction 2 – Java](Software%20Construction%202-%20Java) | *Rooster Drawing Tool*: a Java Swing project on object-oriented design and 2D graphics |
+| [Algorithms & Data Structures](Algorithms%20%26%20Data%20Structures_HarryPlotterLab1) | *Harry Plotter*: a Java Swing function plotter with zoom, pan, extrema and histograms |
+| [Software Engineering](Software%20Engineering) | Requirements, domain models, sequence diagrams, a React prototype and lab reports for a robot vacuum monitoring app |
+
+Microcontroller labs (TM4C1294) are in a separate repository: [shiinalight/Microcontrollers](https://github.com/shiinalight/Microcontrollers).
+
+— Nooshin Pourkamali
