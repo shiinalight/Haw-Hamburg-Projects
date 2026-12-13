@@ -13,6 +13,7 @@ Each folder is one course.
 | [Signals and Systems 2](Signals%20and%20Systems%202) | Two MATLAB labs on discrete time: sampling, aliasing and discretization; poles and zeros in the s- and z-domain, `c2d` |
 | [Digital Signal Processing](Digital%20Signal%20Processing) | Lab report: radix-2 FFT and a real-time spectrum analyser |
 | [Digital Communications](Digital%20Communications) | Lab reports for the Digital Communication Systems lab |
+| [Digital Design](Digital%20Design) | VHDL labs: a gate schematic turned into Boolean equations, a design module and a testbench, verified by behavioral simulation |
 
 ## Software
 
