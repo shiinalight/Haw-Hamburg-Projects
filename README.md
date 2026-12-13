@@ -10,6 +10,7 @@ Each folder is one course.
 | [Electrical Engineering 1](Electrical%20Engineering%201) | Lab reports: circuit measurements, Wheatstone bridge and non-linear characteristics, reactive power compensation |
 | [Electronics 1](Electronics%201) | Lab reports: RLC circuits, diode and transistor measurements |
 | [Signals and Systems 1](Signals%20and%20Systems%201) | Four MATLAB labs on an RC low-pass and an RLC resonant circuit: pulse response, state space, transfer functions, Bode plots |
+| [Signals and Systems 2](Signals%20and%20Systems%202) | Two MATLAB labs on discrete time: sampling, aliasing and discretization; poles and zeros in the s- and z-domain, `c2d` |
 | [Digital Signal Processing](Digital%20Signal%20Processing) | Lab report: radix-2 FFT and a real-time spectrum analyser |
 | [Digital Communications](Digital%20Communications) | Lab reports for the Digital Communication Systems lab |
 
