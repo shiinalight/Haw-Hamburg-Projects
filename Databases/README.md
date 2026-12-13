@@ -1,11 +1,13 @@
 # Databases – PostgreSQL Labs
 
-Laboratory exercises for the *Databases* course, HAW Hamburg, Information Engineering.
+Laboratory exercises for *Databases* (IE4-DBL), HAW Hamburg, Information Engineering, summer semester 2026.
 
 All labs use **PostgreSQL 18** with **pgAdmin 4** as the user interface.
 
-| Lab | Topic |
+| Folder | Topic |
 |---|---|
 | [Lab 1](Lab1/) | Setting up PostgreSQL and pgAdmin 4, creating tables and querying them with `SELECT` |
+| [Lab 4 – Flights](Lab4_Flights/) | Primary, composite and foreign keys on a flight dataset; subqueries with `=`, `IN`, `NOT EXISTS` and `JOIN`; `GROUP BY`/`HAVING`; a view |
+| [Practice Exam](Practice_Exam/) | Database terms, normalization to 3NF, SQL queries, and an ER and relational model for a hospital |
 
 Team: Group 3, Team 17 – Nooshin Pourkamali, Mohamed Imran Mohamed Rizwan, Gibriel Hussein Zibo.
