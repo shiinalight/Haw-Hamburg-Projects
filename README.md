@@ -20,7 +20,7 @@ Each folder is one course.
 |---|---|
 | [Software Construction 1 – C](Software%20Construction%201-%20C) | C exercises from labs 2 and 3 |
 | [Software Construction 2 – Java](Software%20Construction%202-%20Java) | *Rooster Drawing Tool*: a Java Swing project on object-oriented design and 2D graphics |
-| [Algorithms & Data Structures](Algorithms%20%26%20Data%20Structures_HarryPlotterLab1) | *Harry Plotter*: a Java Swing function plotter with zoom, pan, extrema and histograms |
+| [Algorithms and Data Structures](Algorithms%20and%20Data%20Structures) | Java data structures from scratch: doubly linked list, dequeue and stack, a dequeue-only sorting algorithm, and the *Harry Plotter* function plotter |
 | [Databases](Databases) | PostgreSQL labs in pgAdmin 4: keys, joins, subqueries, aggregation and views on a flight dataset, plus practice exam answers |
 | [Software Engineering](Software%20Engineering) | Requirements, domain models, sequence diagrams, a React prototype and lab reports for a robot vacuum monitoring app |
 
