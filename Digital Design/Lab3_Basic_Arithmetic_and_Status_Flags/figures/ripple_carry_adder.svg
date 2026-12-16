@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 272" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+<rect width="820" height="272" fill="white"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6db5"/></marker></defs>
+<text x="20" y="28" font-size="15" font-weight="bold" fill="#222">8-bit ripple-carry adder: S = A + B + ci</text>
+<rect x="65" y="107" width="90" height="56" rx="8" fill="#f4f6f9" stroke="#444" stroke-width="1.3"/>
+<text x="110" y="140" text-anchor="middle" font-weight="bold" fill="#222">FA7</text>
+<line x1="95" y1="62" x2="95" y2="107" stroke="#444" marker-end="url(#a)"/><line x1="125" y1="62" x2="125" y2="107" stroke="#444" marker-end="url(#a)"/>
+<text x="110" y="56" text-anchor="middle" fill="#555" font-size="12">A7   B7</text>
+<line x1="110" y1="163" x2="110" y2="203" stroke="#444" marker-end="url(#a)"/><text x="110" y="221" text-anchor="middle" fill="#555" font-size="12">S7</text>
+<rect x="195" y="107" width="90" height="56" rx="8" fill="#f4f6f9" stroke="#444" stroke-width="1.3"/>
+<text x="240" y="140" text-anchor="middle" font-weight="bold" fill="#222">FA6</text>
+<line x1="225" y1="62" x2="225" y2="107" stroke="#444" marker-end="url(#a)"/><line x1="255" y1="62" x2="255" y2="107" stroke="#444" marker-end="url(#a)"/>
+<text x="240" y="56" text-anchor="middle" fill="#555" font-size="12">A6   B6</text>
+<line x1="240" y1="163" x2="240" y2="203" stroke="#444" marker-end="url(#a)"/><text x="240" y="221" text-anchor="middle" fill="#555" font-size="12">S6</text>
+<rect x="375" y="107" width="90" height="56" rx="8" fill="#f4f6f9" stroke="#444" stroke-width="1.3"/>
+<text x="420" y="140" text-anchor="middle" font-weight="bold" fill="#222">FA1</text>
+<line x1="405" y1="62" x2="405" y2="107" stroke="#444" marker-end="url(#a)"/><line x1="435" y1="62" x2="435" y2="107" stroke="#444" marker-end="url(#a)"/>
+<text x="420" y="56" text-anchor="middle" fill="#555" font-size="12">A1   B1</text>
+<line x1="420" y1="163" x2="420" y2="203" stroke="#444" marker-end="url(#a)"/><text x="420" y="221" text-anchor="middle" fill="#555" font-size="12">S1</text>
+<rect x="505" y="107" width="90" height="56" rx="8" fill="#f4f6f9" stroke="#444" stroke-width="1.3"/>
+<text x="550" y="140" text-anchor="middle" font-weight="bold" fill="#222">FA0</text>
+<line x1="535" y1="62" x2="535" y2="107" stroke="#444" marker-end="url(#a)"/><line x1="565" y1="62" x2="565" y2="107" stroke="#444" marker-end="url(#a)"/>
+<text x="550" y="56" text-anchor="middle" fill="#555" font-size="12">A0   B0</text>
+<line x1="550" y1="163" x2="550" y2="203" stroke="#444" marker-end="url(#a)"/><text x="550" y="221" text-anchor="middle" fill="#555" font-size="12">S0</text>
+<text x="330" y="140" text-anchor="middle" fill="#222" font-size="16">…</text><text x="330" y="221" text-anchor="middle" fill="#555" font-size="12">FA2 … FA5</text>
+<line x1="690" y1="135" x2="595" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<text x="642.5" y="125" text-anchor="middle" fill="#2f6db5" font-size="12" font-weight="bold">ci</text>
+<line x1="505" y1="135" x2="465" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<text x="485.0" y="125" text-anchor="middle" fill="#2f6db5" font-size="12" font-weight="bold">c1</text>
+<line x1="375" y1="135" x2="355" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<line x1="305" y1="135" x2="285" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<line x1="195" y1="135" x2="155" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<text x="175.0" y="125" text-anchor="middle" fill="#2f6db5" font-size="12" font-weight="bold">c7</text>
+<line x1="65" y1="135" x2="22" y2="135" stroke="#2f6db5" stroke-width="2.2" marker-end="url(#c)"/>
+<text x="43.5" y="125" text-anchor="middle" fill="#2f6db5" font-size="12" font-weight="bold">co</text>
+<text x="20" y="260" fill="#555" font-size="11.5">Each full adder: S = a ⊕ b ⊕ c,  co = a·b + c·(a ⊕ b). The carry (blue) ripples from FA0 to FA7: this chain is the critical path.</text>
+</svg>
