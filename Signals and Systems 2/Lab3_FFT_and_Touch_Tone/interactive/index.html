@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SS2 Lab 3 explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c47;--line:#26336b;--ink:#eef2ff;--mut:#a9b3d6;--blue:#6f82ff;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3.4vw,36px)}
+p{margin:.4em 0;max-width:70ch}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--teal);outline:none}
+section{border-top:1px solid var(--line)}
+.tag{color:var(--teal);font-weight:600;font-size:15px;margin-bottom:6px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.g2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.g3{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+.card{background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card b{font-family:"Red Hat Display",sans-serif;font-size:15px}
+canvas{width:100%;display:block;border-radius:8px;background:#0a1230}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:14px 0}
+label{display:inline-flex;gap:8px;align-items:center;color:var(--mut);font-size:15px}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px}
+button{cursor:pointer;font-weight:600}
+button.on{background:var(--teal);color:#0b1433;border-color:var(--teal)}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+input[type=range]{width:min(320px,70vw);accent-color:var(--teal);min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.read{font-family:"Red Hat Display",sans-serif;font-weight:500;font-size:17px}
+.read em{font-style:normal;color:var(--yel)}
+.notes{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:900px){.notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.notes ul{margin:.3em 0;padding-left:1.2em}
+.say{border-left:4px solid var(--yel);padding:4px 0 4px 14px;color:var(--ink)}
+.say b{color:var(--yel)}
+.keys{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-family:"Red Hat Display",sans-serif}
+.keys div{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;font-size:14px;color:var(--mut)}
+.keys .k{background:#1a2760;color:var(--ink);font-size:20px;font-weight:800;transition:background .1s}
+.keys .k.hit{background:var(--red)}
+.keys .hz.hit{color:var(--yel);font-weight:800}
+.num{font-family:"Red Hat Display",sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:.06em;color:var(--yel);min-height:1.2em}
+.small{font-size:14px;color:var(--mut)}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.keys .k{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>Lab 3, animated</h1>
+  <p class="lede">Signals and Systems 2, Lab 3: the FFT seen in motion. Phasors build the spectrum, leakage appears when the window holds a non-integer number of periods, and a sliding window turns the Touch-Tone recording into the dialed number.</p>
+  <nav class="scroll"><a href="#phasors">1a/b Phasors and spectrum</a><a href="#leakage">1c Leakage and windows</a><a href="#dtmf">2 Touch-Tone spectrogram</a></nav>
+</div></header>
+
+<!-- ===================== 1: PHASORS ===================== -->
+<section id="phasors" class="band"><div class="wrap">
+  <div class="tag">Part 1a and 1b</div>
+  <h2>Every spectral line is one spinning arrow</h2>
+  <div class="ctl">
+    <label for="sig">Signal
+      <select id="sig">
+        <option value="0">sin(2π·40t)</option>
+        <option value="1">3 + 2cos(2π·100t)</option>
+        <option value="2">2sin(2π·100t + 45°)</option>
+        <option value="3">cos(2π·100t + 45°) + 2sin(2π·40t)</option>
+        <option value="4">2·e^j(2π·100t + 70°)  (complex)</option>
+      </select></label>
+    <button id="pplay" class="on" type="button">Pause</button>
+    <label for="pspd">Slow motion <input id="pspd" type="range" min="1" max="20" value="6"></label>
+    <span class="small" id="pspdt"></span>
+  </div>
+  <div class="grid g2">
+    <div class="card"><b>Phasor plane (tip to tail)</b><canvas id="cPh" style="aspect-ratio:1/1"></canvas>
+      <div class="small"><span style="color:var(--teal)">■</span> positive frequency, turns counter-clockwise &nbsp; <span style="color:var(--yel)">■</span> negative frequency, turns clockwise &nbsp; <span style="color:#fff">■</span> DC, does not turn &nbsp; <span style="color:var(--red)">●</span> sum</div></div>
+    <div class="grid" style="gap:16px">
+      <div class="card"><b>Time signal x(t), 50 samples at f<sub>s</sub> = 1000 Hz</b><canvas id="cTi" style="aspect-ratio:2.4/1"></canvas></div>
+      <div class="card"><b>Two-sided spectrum fftshift(fft(x))/N: one line per arrow</b><canvas id="cSp" style="aspect-ratio:2.4/1"></canvas></div>
+    </div>
+  </div>
+  <div class="read" id="pread" style="margin-top:12px"></div>
+  <div class="notes">
+    <div><b>What to notice</b><ul>
+      <li>A real sine needs <em>two</em> arrows of half length turning opposite ways. Their vertical (imaginary) parts cancel, so the red sum always stays on the real axis.</li>
+      <li>The arrow length is the amplitude line, the starting angle is the phase line: sin gives −90° at +f₀ and +90° at −f₀.</li>
+      <li>The complex exponential is one arrow only: the sum leaves the real axis, and the spectrum has a single line.</li>
+    </ul></div>
+    <p class="say"><b>Say to the prof:</b> “fft(x)/N gives the phasors. A real signal is a sum of complex-conjugate pairs, so its amplitude spectrum is symmetric and its phase spectrum antisymmetric.”</p>
+  </div>
+</div></section>
+
+<!-- ===================== 1c: LEAKAGE ===================== -->
+<section id="leakage" class="band"><div class="wrap">
+  <div class="tag">Part 1c</div>
+  <h2>Leakage appears when the window cuts a period in half</h2>
+  <div class="ctl">
+    <label for="f0">f₀ <input id="f0" type="range" min="20" max="120" step="1" value="50"></label>
+    <span class="read" id="f0t"></span>
+    <label for="win">Window
+      <select id="win"><option value="rect">rectangular (none)</option><option value="hann">hann</option><option value="hamming">hamming</option><option value="blackman">blackman</option></select></label>
+    <button id="sweep" type="button">Sweep f₀</button>
+  </div>
+  <div class="grid g2">
+    <div class="card"><b>What the DFT sees: the 50 samples repeated forever</b><canvas id="cLt" style="aspect-ratio:1.6/1"></canvas>
+      <div class="small">Bright: the measured window. Faded: the periodic copy the DFT assumes. Red marks the seam.</div></div>
+    <div class="card"><b>Amplitude spectrum |X| (bins every 20 Hz)</b><canvas id="cLs" style="aspect-ratio:2/1"></canvas>
+      <div class="read" id="lread"></div></div>
+  </div>
+  <div class="notes">
+    <div><b>What to notice</b><ul>
+      <li>At 40, 60, 80 or 100 Hz the window holds whole periods, the copies join smoothly, and there are just two clean lines of height 0.5.</li>
+      <li>At 50 Hz there are 2.5 periods: a jump at the seam, and the energy spreads over all bins.</li>
+      <li>A window fades both edges to zero, so the seam has no jump: far leakage drops, but the main peak gets wider and lower.</li>
+    </ul></div>
+    <p class="say"><b>Say to the prof:</b> “The DFT assumes the window repeats periodically. With a non-integer number of periods that repetition has a jump, and a jump contains many frequencies. A window trades a wider main lobe for much lower side lobes.”</p>
+  </div>
+</div></section>
+
+<!-- ===================== 2: DTMF ===================== -->
+<section id="dtmf" class="band"><div class="wrap">
+  <div class="tag">Part 2a, 2b and 2c</div>
+  <h2>A sliding window turns beeps into digits</h2>
+  <div class="ctl">
+    <button id="tplay" type="button">Play</button>
+    <label><input id="snd" type="checkbox" checked> sound</label>
+    <label for="spd">Speed <select id="spd"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+    <label for="nwin">N<sub>win</sub> <select id="nwin"><option value="256">256</option><option value="1024" selected>1024</option><option value="4096">4096</option></select></label>
+    <label for="twin">Window <select id="twin"><option value="rect">rectangular</option><option value="hann">hann</option></select></label>
+  </div>
+  <div class="ctl" style="margin-top:0"><label for="tpos">Time <input id="tpos" type="range" min="0" max="9.13" step="0.01" value="1.25" style="width:min(640px,80vw)"></label><span class="read" id="tread"></span></div>
+  <div class="grid g3">
+    <div class="grid" style="gap:16px">
+      <div class="card"><b>2a Time signal: when keys are pressed (11 bursts)</b><canvas id="cTw" style="aspect-ratio:4/1"></canvas></div>
+      <div class="card"><b>2c Spectrogram: one column per window position</b><canvas id="cSg" style="aspect-ratio:2.6/1"></canvas></div>
+      <div class="card"><b>Short-time power spectrum of the highlighted window</b><canvas id="cSt" style="aspect-ratio:3/1"></canvas></div>
+    </div>
+    <div class="card">
+      <b>Keypad: row tone + column tone</b>
+      <div class="keys" id="keys"></div>
+      <b style="margin-top:12px">Dialed so far</b>
+      <div class="num" id="num"></div>
+      <div class="read" id="sread"></div>
+      <p class="small" id="load">Choose touchtone.wav from the lab to start.</p>
+      <label for="wav" style="color:var(--ink)">Recording <input id="wav" type="file" accept=".wav,audio/wav"></label>
+    </div>
+  </div>
+  <div class="notes">
+    <div><b>What to notice</b><ul>
+      <li>The time plot shows <em>when</em> but not <em>which</em> key; the spectrum of the whole signal (2b) shows which tones but not their order. The spectrogram shows both.</li>
+      <li>Every press is two bright dashes: one row tone (697–941 Hz) and one column tone (1209–1477 Hz).</li>
+      <li>Switch N<sub>win</sub>: 256 gives sharp timing but thick lines (Δf = 32 Hz); 4096 gives thin lines but its 0.5 s window is longer than a beep, so presses merge. Δf · T<sub>win</sub> = 1.</li>
+      <li>Hann removes the leakage haze around each line, as in part 1c.</li>
+    </ul></div>
+    <p class="say"><b>Say to the prof:</b> “We compute spectra of short overlapping sections. The window length trades time against frequency resolution; with 1024 samples, 125 ms and 8 Hz, every press shows a row and a column frequency, and the number is 1 508 647 7001.”</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Part 2 needs touchtone.wav from the lab (16-bit PCM, 8192 Hz); load it with the file picker. Part 1 uses f<sub>s</sub> = 1000 Hz and N = 50 as in the lab script.</div></footer>
+
+<script>
+{
+/* ---------- shared helpers ---------- */
+const C = {bg:'#0a1230', grid:'#1f2b5c', ax:'#56619a', ink:'#eef2ff', mut:'#a9b3d6', teal:'#4fc1c6', yel:'#f7e463', red:'#e8452c', blue:'#6f82ff'};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+function fit(cv){ const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  const w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(r.height));
+  if (cv.width !== w*d || cv.height !== h*d){ cv.width = w*d; cv.height = h*d; }
+  const g = cv.getContext('2d'); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
+function arrow(g,x0,y0,x1,y1,col,lw){ const a = Math.atan2(y1-y0,x1-x0), L = Math.hypot(x1-x0,y1-y0), hl = Math.min(12, L*0.35);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw||3; g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1-Math.cos(a)*hl*0.6,y1-Math.sin(a)*hl*0.6); g.stroke();
+  if (L > 2){ g.beginPath(); g.moveTo(x1,y1); g.lineTo(x1-hl*Math.cos(a-0.4),y1-hl*Math.sin(a-0.4)); g.lineTo(x1-hl*Math.cos(a+0.4),y1-hl*Math.sin(a+0.4)); g.closePath(); g.fill(); } }
+function text(g,s,x,y,col,al,sz,bold){ g.fillStyle = col||C.mut; g.font = (bold?'600 ':'')+(sz||12)+'px "Red Hat Text",sans-serif'; g.textAlign = al||'left'; g.fillText(s,x,y); }
+function fft(re, im){ const n = re.length;
+  for (let i=1,j=0;i<n;i++){ let b = n>>1; for (;j & b;b>>=1) j ^= b; j ^= b; if (i<j){ [re[i],re[j]]=[re[j],re[i]]; [im[i],im[j]]=[im[j],im[i]]; } }
+  for (let len=2;len<=n;len<<=1){ const ang = -2*Math.PI/len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i=0;i<n;i+=len){ let cr = 1, ci = 0;
+      for (let k=0;k<len/2;k++){ const a = i+k, b = a+len/2, tr = re[b]*cr - im[b]*ci, ti = re[b]*ci + im[b]*cr;
+        re[b] = re[a]-tr; im[b] = im[a]-ti; re[a] += tr; im[a] += ti; const t = cr*wr - ci*wi; ci = cr*wi + ci*wr; cr = t; } } } }
+function winFn(type, N){ const w = new Float64Array(N);
+  for (let n=0;n<N;n++){ const c = 2*Math.PI*n/(N-1);
+    w[n] = type==='hann' ? 0.5-0.5*Math.cos(c) : type==='hamming' ? 0.54-0.46*Math.cos(c) : type==='blackman' ? 0.42-0.5*Math.cos(c)+0.08*Math.cos(2*c) : 1; }
+  return w; }
+const deg = r => r*180/Math.PI;
+
+/* ---------- 1: phasors ---------- */
+const SIG = [
+  {comps:[{f:40,A:.5,p:-90},{f:-40,A:.5,p:90}], fx:t=>Math.sin(2*Math.PI*40*t)},
+  {comps:[{f:0,A:3,p:0},{f:100,A:1,p:0},{f:-100,A:1,p:0}], fx:t=>3+2*Math.cos(2*Math.PI*100*t)},
+  {comps:[{f:100,A:1,p:-45},{f:-100,A:1,p:45}], fx:t=>2*Math.sin(2*Math.PI*100*t+Math.PI/4)},
+  {comps:[{f:100,A:.5,p:45},{f:-100,A:.5,p:-45},{f:40,A:1,p:-90},{f:-40,A:1,p:90}], fx:t=>Math.cos(2*Math.PI*100*t+Math.PI/4)+2*Math.sin(2*Math.PI*40*t)},
+  {comps:[{f:100,A:2,p:70}], fx:t=>2*Math.cos(2*Math.PI*100*t+70*Math.PI/180), cplx:true}
+];
+let pt = 0, prun = !reduce, plast = null;
+const colOf = f => f>0 ? C.teal : f<0 ? C.yel : '#ffffff';
+function drawPh(){
+  const s = SIG[+$('sig').value];
+  // phasor plane
+  let [g,w,h] = fit($('cPh')); const R = s.comps.reduce((a,c)=>a+c.A,0)*1.08, cx = w/2, cy = h/2, sc = Math.min(w,h)/2/R;
+  g.strokeStyle = C.grid; g.lineWidth = 1;
+  for (let k=-Math.floor(R);k<=Math.floor(R);k++){ g.beginPath(); g.moveTo(cx+k*sc,0); g.lineTo(cx+k*sc,h); g.moveTo(0,cy-k*sc); g.lineTo(w,cy-k*sc); g.stroke(); }
+  g.strokeStyle = C.ax; g.beginPath(); g.moveTo(0,cy); g.lineTo(w,cy); g.moveTo(cx,0); g.lineTo(cx,h); g.stroke();
+  text(g,'Re',w-22,cy-6,C.mut); text(g,'Im',cx+6,14,C.mut);
+  let x = 0, y = 0;
+  s.comps.forEach(c => { const a = 2*Math.PI*c.f*pt + c.p*Math.PI/180, nx = x + c.A*Math.cos(a), ny = y + c.A*Math.sin(a);
+    g.globalAlpha = .25; g.strokeStyle = colOf(c.f); g.beginPath(); g.arc(cx+x*sc, cy-y*sc, c.A*sc, 0, 2*Math.PI); g.stroke(); g.globalAlpha = 1;
+    arrow(g, cx+x*sc, cy-y*sc, cx+nx*sc, cy-ny*sc, colOf(c.f), 3); x = nx; y = ny; });
+  g.setLineDash([4,4]); g.strokeStyle = C.red; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx+x*sc, cy-y*sc); g.lineTo(cx+x*sc, cy); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.red; g.beginPath(); g.arc(cx+x*sc, cy-y*sc, 6, 0, 2*Math.PI); g.fill();
+  g.beginPath(); g.arc(cx+x*sc, cy, 4, 0, 2*Math.PI); g.fill();
+  // time plot
+  [g,w,h] = fit($('cTi')); const T = 0.05, vals = [], ymax = Math.max(...Array.from({length:400},(_,i)=>Math.abs(s.fx(i*T/400))))*1.15 || 1;
+  const X = t => 34 + (w-44)*t/T, Y = v => h/2 - (h/2-14)*v/ymax;
+  g.strokeStyle = C.grid; g.lineWidth = 1; for (let k=0;k<=5;k++){ g.beginPath(); g.moveTo(X(k*0.01),6); g.lineTo(X(k*0.01),h-16); g.stroke(); text(g,(k*10)+' ms',X(k*0.01),h-3,C.mut,'center',11); }
+  g.strokeStyle = C.ax; g.beginPath(); g.moveTo(X(0),Y(0)); g.lineTo(X(T),Y(0)); g.stroke();
+  text(g, ymax.toFixed(1), 30, Y(ymax/1.15)+4, C.mut, 'right', 11); text(g, (-ymax).toFixed(1), 30, Y(-ymax/1.15)+4, C.mut, 'right', 11);
+  for (let k=0;k<50;k++){ const tk = k/1000, v = s.fx(tk); g.strokeStyle = C.blue; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(tk),Y(0)); g.lineTo(X(tk),Y(v)); g.stroke(); g.fillStyle = C.blue; g.beginPath(); g.arc(X(tk),Y(v),2.5,0,2*Math.PI); g.fill(); }
+  const tm = ((pt % T) + T) % T; g.fillStyle = C.red; g.beginPath(); g.arc(X(tm), Y(s.fx(tm)), 6, 0, 2*Math.PI); g.fill();
+  // spectrum
+  [g,w,h] = fit($('cSp')); const F = 150, am = Math.max(...s.comps.map(c=>c.A))*1.35, FX = f => w/2 + (w/2-24)*f/F, AY = a => h-22 - (h-40)*a/am;
+  g.strokeStyle = C.grid; g.lineWidth = 1; [-150,-100,-50,0,50,100,150].forEach(f => { g.beginPath(); g.moveTo(FX(f),8); g.lineTo(FX(f),h-22); g.stroke(); text(g, f+' Hz', FX(f), h-6, C.mut, 'center', 11); });
+  g.strokeStyle = C.ax; g.beginPath(); g.moveTo(0,AY(0)); g.lineTo(w,AY(0)); g.stroke();
+  s.comps.forEach(c => { g.strokeStyle = colOf(c.f); g.lineWidth = 3; g.beginPath(); g.moveTo(FX(c.f),AY(0)); g.lineTo(FX(c.f),AY(c.A)); g.stroke();
+    g.fillStyle = colOf(c.f); g.beginPath(); g.arc(FX(c.f),AY(c.A),5,0,2*Math.PI); g.fill();
+    text(g, c.A+' ∠'+c.p+'°', FX(c.f), AY(c.A)-10, colOf(c.f), 'center', 12, true); });
+  const val = s.fx(pt);
+  $('pread').innerHTML = 'Sum of the arrows on the real axis = x(t) = <em>' + val.toFixed(2) + '</em>' + (s.cplx ? ' (real part only: one arrow cannot stay on the real axis)' : ' (imaginary parts cancel)');
+}
+function loopPh(ts){
+  if (prun){ if (plast !== null){ const dt = Math.min(0.05,(ts-plast)/1000); pt += dt * (+$('pspd').value)/1000; } plast = ts; }
+  else plast = null;
+  drawPh(); requestAnimationFrame(loopPh);
+}
+function spdText(){ $('pspdt').textContent = '1 s on screen = ' + $('pspd').value + ' ms of signal'; }
+$('pplay').addEventListener('click', () => { prun = !prun; $('pplay').textContent = prun ? 'Pause' : 'Play'; $('pplay').classList.toggle('on', prun); });
+$('pspd').addEventListener('input', spdText);
+if (!prun){ $('pplay').textContent = 'Play'; $('pplay').classList.remove('on'); }
+spdText(); requestAnimationFrame(loopPh);
+
+/* ---------- 1c: leakage ---------- */
+let sweeping = false, sdir = 1;
+function drawLk(){
+  const f0 = +$('f0').value, N = 50, fs = 1000, w = winFn($('win').value, N), x = new Float64Array(N);
+  for (let k=0;k<N;k++) x[k] = Math.sin(2*Math.PI*f0*k/fs) * w[k];
+  const per = N*f0/fs, isInt = Math.abs(per - Math.round(per)) < 1e-9;
+  $('f0t').innerHTML = f0 + ' Hz → <em>' + per.toFixed(2).replace(/\.00$/,'') + '</em> periods in the window';
+  // time with periodic copy
+  let [g,W,H] = fit($('cLt')); const tot = 2*N, X = k => 12 + (W-24)*k/(tot-1), Y = v => H/2 - (H/2-14)*v/1.15;
+  g.strokeStyle = C.ax; g.lineWidth = 1; g.beginPath(); g.moveTo(0,Y(0)); g.lineTo(W,Y(0)); g.stroke();
+  for (let k=0;k<tot;k++){ const v = x[k % N]; g.globalAlpha = k < N ? 1 : .35; g.strokeStyle = C.blue; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(k),Y(0)); g.lineTo(X(k),Y(v)); g.stroke(); g.fillStyle = C.blue; g.beginPath(); g.arc(X(k),Y(v),2.4,0,2*Math.PI); g.fill(); }
+  g.globalAlpha = 1; g.strokeStyle = C.red; g.lineWidth = 2; g.setLineDash([5,4]); g.beginPath(); g.moveTo((X(N-1)+X(N))/2, 8); g.lineTo((X(N-1)+X(N))/2, H-8); g.stroke(); g.setLineDash([]);
+  text(g,'seam', (X(N-1)+X(N))/2 + 6, 18, C.red, 'left', 12, true);
+  // spectrum
+  const re = new Float64Array(64), im = new Float64Array(64); // direct DFT for N=50
+  const mag = []; for (let n=-25;n<25;n++){ let sr = 0, si = 0; for (let k=0;k<N;k++){ const a = -2*Math.PI*n*k/N; sr += x[k]*Math.cos(a); si += x[k]*Math.sin(a); } mag.push({f:n*20, a:Math.hypot(sr,si)/N}); }
+  [g,W,H] = fit($('cLs')); const F = 200, FX = f => W/2 + (W/2-20)*f/F, AY = a => H-22 - (H-34)*a/0.55;
+  g.strokeStyle = C.grid; g.lineWidth = 1; for (let f=-200;f<=200;f+=50){ g.beginPath(); g.moveTo(FX(f),6); g.lineTo(FX(f),H-22); g.stroke(); text(g, f+'', FX(f), H-6, C.mut, 'center', 11); }
+  [0.1,0.2,0.3,0.4,0.5].forEach(a => text(g, a.toFixed(1), 4, AY(a)+4, C.mut, 'left', 11));
+  g.strokeStyle = C.ax; g.beginPath(); g.moveTo(0,AY(0)); g.lineTo(W,AY(0)); g.stroke();
+  g.strokeStyle = C.yel; g.setLineDash([3,4]); [-f0,f0].forEach(f => { g.beginPath(); g.moveTo(FX(f),6); g.lineTo(FX(f),H-22); g.stroke(); }); g.setLineDash([]);
+  mag.forEach(m => { if (Math.abs(m.f) > F) return; g.strokeStyle = C.teal; g.lineWidth = 3; g.beginPath(); g.moveTo(FX(m.f),AY(0)); g.lineTo(FX(m.f),AY(m.a)); g.stroke(); g.fillStyle = C.teal; g.beginPath(); g.arc(FX(m.f),AY(m.a),3.5,0,2*Math.PI); g.fill(); });
+  const peak = Math.max(...mag.map(m=>m.a)), far = mag.filter(m => Math.abs(Math.abs(m.f)-f0) >= 50).reduce((a,m)=>Math.max(a,m.a),0);
+  $('lread').innerHTML = (isInt && $('win').value==='rect' ? 'Whole periods: two clean lines, no leakage. ' : isInt ? 'Whole periods, but the window itself widens the lines. ' : 'Not whole periods: leakage. ') +
+    'Highest line <em>' + peak.toFixed(3) + '</em>, leakage ≥ 50 Hz away <em>' + far.toFixed(4) + '</em>';
+}
+function loopSweep(){ if (!sweeping) return; let v = +$('f0').value + sdir*0.5; if (v >= 120 || v <= 20) sdir = -sdir; $('f0').step = 0.5; $('f0').value = v; drawLk(); setTimeout(() => requestAnimationFrame(loopSweep), 60); }
+$('f0').addEventListener('input', drawLk); $('win').addEventListener('change', drawLk);
+$('sweep').addEventListener('click', () => { sweeping = !sweeping; $('sweep').classList.toggle('on', sweeping); $('sweep').textContent = sweeping ? 'Stop sweep' : 'Sweep f₀';
+  if (!sweeping){ $('f0').step = 1; $('f0').value = Math.round(+$('f0').value); drawLk(); } else loopSweep(); });
+drawLk();
+
+/* ---------- 2: DTMF ---------- */
+const LOW = [697,770,852,941], HIGH = [1209,1336,1477], KEYS = ['123','456','789','*0#'];
+$('keys').innerHTML = '<div></div>' + HIGH.map((f,j)=>`<div class="hz" id="hc${j}">${f} Hz</div>`).join('') +
+  LOW.map((f,i)=>`<div class="hz" id="hr${i}">${f} Hz</div>` + [0,1,2].map(j=>`<div class="k" id="k${i}${j}">${KEYS[i][j]}</div>`).join('')).join('');
+let sig = null, fs = 8192, dur = 9.13, segs = [], sg = null, gmax = 0, tcur = +$('tpos').value, trun = false, actx = null, src = null, t0 = 0, a0 = 0, wall = 0;
+const cmap = ['#0b1433','#3b4fd8','#4fc1c6','#f7e463','#e8452c'].map(h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)));
+function cm(v){ v = Math.max(0,Math.min(1,v))*(cmap.length-1); const i = Math.min(cmap.length-2, Math.floor(v)), f = v-i; return cmap[i].map((c,k)=>c+(cmap[i+1][k]-c)*f); }
+function spec(start, N, type){ const w = winFn(type, N), re = new Float64Array(N), im = new Float64Array(N); let sw = 0;
+  for (let k=0;k<N;k++){ const i = start+k; re[k] = (i < sig.length ? sig[i] : 0)*w[k]; sw += w[k]; }
+  fft(re, im); const P = new Float64Array(N/2+1); for (let n=0;n<=N/2;n++) P[n] = (n && n<N/2 ? 2 : 1)*(re[n]**2+im[n]**2)/(sw*sw); return P; }
+function nearest(arr, f){ let b = 0; arr.forEach((v,i)=>{ if (Math.abs(v-f) < Math.abs(arr[b]-f)) b = i; }); return b; }
+function findSegs(){ const n = sig.length, env = new Float64Array(n); let acc = 0, h = 128;
+  const sq = sig.map(v=>v*v); for (let i=0;i<n+h;i++){ if (i<n) acc += sq[i]; if (i-2*h >= 0) acc -= sq[i-2*h]; const c = i-h; if (c>=0 && c<n) env[c] = acc; }
+  let mx = 0; for (let i=0;i<n;i++) if (env[i]>mx) mx = env[i]; const on = env.map(v => v > 0.05*mx ? 1 : 0); const out = []; let s0 = -1;
+  for (let i=0;i<=n;i++){ const o = i<n ? on[i] : 0; if (o && s0<0) s0 = i; if (!o && s0>=0){ out.push([s0,i-1]); s0 = -1; } }
+  return out.map(([a,b]) => { const L = 8192, re = new Float64Array(L), im = new Float64Array(L), m = b-a+1;
+    for (let k=0;k<Math.min(m,L);k++) re[k] = sig[a+k]*(0.5-0.5*Math.cos(2*Math.PI*k/(m-1)));
+    fft(re, im); let bl = 0, bh = 0, ml = 0, mh = 0;
+    for (let k=0;k<L/2;k++){ const f = k*fs/L, p = re[k]**2+im[k]**2; if (f>600&&f<1050&&p>ml){ml=p;bl=f;} if (f>1100&&f<1700&&p>mh){mh=p;bh=f;} }
+    const r = nearest(LOW,bl), c = nearest(HIGH,bh); return {a, b, r, c, key:KEYS[r][c], fl:bl, fh:bh}; }); }
+function buildSg(){ const N = +$('nwin').value, type = $('twin').value, step = N/2, cols = [], f1 = 600, f2 = 1700, n1 = Math.floor(f1*N/fs), n2 = Math.ceil(f2*N/fs);
+  for (let s=0; s+N <= sig.length; s += step){ const P = spec(s, N, type), c = []; for (let n=n1;n<=n2;n++) c.push(10*Math.log10(P[n]+1e-15)); cols.push({t:(s+N/2)/fs, c}); }
+  gmax = Math.max(...cols.map(c=>Math.max(...c.c))); const Wd = cols.length, Ht = n2-n1+1, img = new ImageData(Wd, Ht);
+  cols.forEach((col,x) => col.c.forEach((v,j) => { const y = Ht-1-j, k = 4*(y*Wd+x), rgb = cm((v-(gmax-60))/60); img.data[k]=rgb[0]; img.data[k+1]=rgb[1]; img.data[k+2]=rgb[2]; img.data[k+3]=255; }));
+  const off = document.createElement('canvas'); off.width = Wd; off.height = Ht; off.getContext('2d').putImageData(img,0,0);
+  sg = {off, cols, N, step, n1, n2, f1, f2}; }
+const FY = (f,h) => 8 + (h-28)*(1 - (f-600)/1100);
+function drawTT(){
+  if (!sig) return;
+  const N = sg.N, wt = N/fs, ts = Math.min(Math.max(0, tcur), dur);
+  // waveform
+  let [g,w,h] = fit($('cTw')); const TX = t => 30 + (w-40)*t/dur;
+  const per = Math.max(1, Math.floor(sig.length/(w-40)));
+  g.fillStyle = 'rgba(79,193,198,.16)'; g.fillRect(TX(ts), 4, Math.max(2, TX(ts+wt)-TX(ts)), h-22);
+  g.strokeStyle = C.blue; g.lineWidth = 1; g.beginPath();
+  for (let px=0; px<w-40; px++){ let mn = 1, mx = -1; for (let i=px*per; i<(px+1)*per && i<sig.length; i++){ const v = sig[i]; if (v<mn) mn = v; if (v>mx) mx = v; } g.moveTo(30+px+.5, h/2-8 - mx*(h/2-14)); g.lineTo(30+px+.5, h/2-8 - mn*(h/2-14)); }
+  g.stroke(); for (let s=0;s<=9;s++) text(g, s+' s', TX(s), h-4, C.mut, 'center', 11);
+  segs.forEach((sgm,i) => text(g, sgm.key, TX((sgm.a+sgm.b)/2/fs), 12, sgm.a/fs <= ts ? C.yel : C.ax, 'center', 12, true));
+  g.strokeStyle = C.red; g.lineWidth = 2; g.beginPath(); g.moveTo(TX(ts),2); g.lineTo(TX(ts),h-18); g.stroke();
+  // spectrogram (revealed up to the cursor)
+  [g,w,h] = fit($('cSg')); const x0 = 44, x1 = w-8, SX = t => x0 + (x1-x0)*t/dur;
+  g.imageSmoothingEnabled = false; const first = sg.cols[0].t - sg.step/2/fs, last = sg.cols.at(-1).t + sg.step/2/fs;
+  g.drawImage(sg.off, SX(first), 8, SX(last)-SX(first), h-28);
+  g.fillStyle = 'rgba(10,18,48,.82)'; g.fillRect(SX(ts+wt/2), 8, x1-SX(ts+wt/2), h-28);
+  [697,770,852,941,1209,1336,1477].forEach(f => { text(g, f+'', x0-4, FY(f,h)+4, C.mut, 'right', 10); });
+  for (let s=0;s<=9;s++) text(g, s+' s', SX(s), h-6, C.mut, 'center', 11);
+  g.strokeStyle = C.red; g.lineWidth = 2; g.beginPath(); g.moveTo(SX(ts+wt/2),8); g.lineTo(SX(ts+wt/2),h-20); g.stroke();
+  // short-time spectrum
+  const start = Math.round(ts*fs), P = spec(start, N, $('twin').value);
+  [g,w,h] = fit($('cSt')); const FX = f => 40 + (w-52)*(f-600)/1100, lo = gmax-70, hi = gmax+3, PY = v => 6 + (h-26)*(hi-v)/(hi-lo);
+  g.strokeStyle = C.grid; g.lineWidth = 1; [697,770,852,941,1209,1336,1477].forEach(f => { g.beginPath(); g.moveTo(FX(f),6); g.lineTo(FX(f),h-20); g.stroke(); text(g, f+'', FX(f), h-6, C.mut, 'center', 10); });
+  for (let v=Math.ceil(lo/20)*20; v<=hi; v+=20) text(g, v+' dB', 36, PY(v)+4, C.mut, 'right', 10);
+  g.strokeStyle = C.teal; g.lineWidth = 1.6; g.beginPath(); let moved = false, bl = 0, ml = -1e9, bh = 0, mh = -1e9;
+  for (let n=Math.floor(600*N/fs); n<=Math.ceil(1700*N/fs); n++){ const f = n*fs/N, v = 10*Math.log10(P[n]+1e-15); if (f<600||f>1700) continue;
+    const yy = PY(Math.max(lo,v)); if (!moved){ g.moveTo(FX(f),yy); moved = true; } else g.lineTo(FX(f),yy);
+    if (f>620&&f<1050&&v>ml){ml=v;bl=f;} if (f>1150&&f<1700&&v>mh){mh=v;bh=f;} }
+  g.stroke();
+  let pw = 0; for (let k=start;k<Math.min(sig.length,start+N);k++) pw += sig[k]**2; pw /= N;
+  const active = pw > 0.02*segPow;
+  document.querySelectorAll('.keys .hit').forEach(e => e.classList.remove('hit'));
+  if (active){ const r = nearest(LOW,bl), c = nearest(HIGH,bh); [bl,bh].forEach(f => { g.fillStyle = C.yel; g.beginPath(); g.arc(FX(f), PY(f===bl?ml:mh), 5, 0, 2*Math.PI); g.fill(); });
+    $('k'+r+c).classList.add('hit'); $('hr'+r).classList.add('hit'); $('hc'+c).classList.add('hit');
+    $('sread').innerHTML = 'Peaks at <em>' + bl.toFixed(0) + ' Hz</em> and <em>' + bh.toFixed(0) + ' Hz</em> → key <em>' + KEYS[r][c] + '</em>';
+  } else $('sread').innerHTML = 'Silence in this window';
+  const done = segs.filter(s => s.a/fs <= ts).map(s => s.key).join('');
+  $('num').textContent = done || '–';
+  $('tread').innerHTML = 't = <em>' + ts.toFixed(2) + ' s</em> · window ' + (wt*1000).toFixed(0) + ' ms · Δf = ' + (fs/N).toFixed(0) + ' Hz';
+}
+let segPow = 1;
+function tick(){ if (!trun) return;
+  if (src && actx) tcur = a0 + (actx.currentTime - t0); else { const now = performance.now(); tcur += (now - wall)/1000 * (+$('spd').value); wall = now; }
+  if (tcur >= dur){ tcur = dur; stopTT(); }
+  $('tpos').value = tcur; drawTT(); if (trun) requestAnimationFrame(tick); }
+function stopTT(){ trun = false; $('tplay').textContent = 'Play'; $('tplay').classList.remove('on'); if (src){ try{ src.stop(); }catch(e){} src = null; } }
+async function playTT(){
+  if (tcur >= dur - 0.05) tcur = 0;
+  trun = true; $('tplay').textContent = 'Pause'; $('tplay').classList.add('on'); wall = performance.now();
+  if ($('snd').checked && +$('spd').value === 1){
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); await actx.resume();
+      const buf = actx.createBuffer(1, sig.length, fs); buf.copyToChannel(sig, 0);
+      src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); t0 = actx.currentTime; a0 = tcur; src.start(0, tcur);
+      src.onended = () => { if (trun && tcur >= dur - 0.1) stopTT(); };
+    } catch(e){ src = null; }
+  }
+  requestAnimationFrame(tick); }
+$('tplay').addEventListener('click', () => { if (!sig) return; trun ? stopTT() : playTT(); });
+$('tpos').addEventListener('input', () => { if (trun) stopTT(); tcur = +$('tpos').value; drawTT(); });
+['nwin','twin'].forEach(id => $(id).addEventListener('change', () => { if (!sig) return; buildSg(); drawTT(); }));
+$('spd').addEventListener('change', () => { if (trun){ stopTT(); playTT(); } });
+$('snd').addEventListener('change', () => { if (trun){ stopTT(); playTT(); } });
+function wavToFloat(buf){ const v = new DataView(buf); let p = 12, rate = 8192, bits = 16, ch = 1, data = null;
+  while (p + 8 <= v.byteLength){ const id = String.fromCharCode(v.getUint8(p),v.getUint8(p+1),v.getUint8(p+2),v.getUint8(p+3)), sz = v.getUint32(p+4,true);
+    if (id === 'fmt '){ ch = v.getUint16(p+10,true); rate = v.getUint32(p+12,true); bits = v.getUint16(p+22,true); }
+    if (id === 'data'){ data = [p+8, sz]; break; } p += 8 + sz + (sz & 1); }
+  if (!data || bits !== 16) throw new Error('need a 16-bit PCM wav');
+  const n = Math.floor(data[1]/(2*ch)), out = new Float32Array(n); for (let i=0;i<n;i++) out[i] = v.getInt16(data[0]+2*ch*i,true)/32768;
+  return {rate, out}; }
+$('wav').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return;
+  try { const {rate, out} = wavToFloat(await f.arrayBuffer()); fs = rate; sig = out;
+    dur = sig.length/fs; $('tpos').max = dur.toFixed(2);
+    segs = findSegs(); segPow = Math.max(...segs.map(s => { let p = 0; for (let k=s.a;k<=s.b;k++) p += sig[k]**2; return p/(s.b-s.a+1); }));
+    buildSg(); $('load').textContent = segs.length + ' presses found. Press Play, or drag the time slider.'; drawTT();
+  } catch(err){ $('load').textContent = 'This file could not be read (' + err.message + ').'; } });
+
+/* redraw on resize */
+const ro = new ResizeObserver(() => { drawLk(); drawTT(); }); ro.observe(document.body);
+}
+</script>
+</body>
+</html>
