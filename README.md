@@ -24,6 +24,7 @@ Each folder is one course.
 | [Algorithms and Data Structures](Algorithms%20and%20Data%20Structures) | Java data structures from scratch: doubly linked list, dequeue and stack, a dequeue-only sorting algorithm, a binary search tree with iterators, a graph with adjacency lists and path drawing, and the *Harry Plotter* function plotter |
 | [Databases](Databases) | PostgreSQL labs in pgAdmin 4: keys, joins, subqueries, aggregation and views on a flight dataset, plus practice exam answers |
 | [Software Engineering](Software%20Engineering) | Requirements, domain models, sequence diagrams, a React prototype and lab reports for a robot vacuum monitoring app |
+| [Operating Systems](Operating%20Systems) | C on Linux and the Raspberry Pi 5: GPIO via memory-mapped registers vs. libgpiod (20 MHz vs. 1 kHz on the scope), fork, scheduling and nice under full load, lock files vs. `fcntl` locks, signals, POSIX message queues, and an xinetd client–server messenger |
 
 Microcontroller labs (TM4C1294) are in a separate repository: [shiinalight/Microcontrollers](https://github.com/shiinalight/Microcontrollers).
 
