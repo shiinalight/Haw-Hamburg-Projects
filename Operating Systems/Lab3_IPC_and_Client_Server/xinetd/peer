@@ -1,0 +1,12 @@
+# /etc/xinetd.d/peer  - replace "os" with your user name (whoami)
+service peer
+{
+    type        = UNLISTED
+    port        = 2324
+    socket_type = stream
+    protocol    = tcp
+    wait        = no
+    user        = os
+    server      = /usr/local/bin/peer
+    disable     = no
+}
