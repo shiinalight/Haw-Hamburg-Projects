@@ -46,3 +46,17 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | [Lab 2 – s- and z-Domain](Signals%20and%20Systems%202/Lab2_s_and_z_Domain) | Placed poles and zeros in the s-plane and z-plane and linked the two through $z = e^{sT_s}$ | How pole positions decide stability, oscillation and decay in continuous and discrete time |
 | [Lab 3 – FFT and Touch-Tone](Signals%20and%20Systems%202/Lab3_FFT_and_Touch_Tone) | Predicted FFT spectra of test signals by hand, studied leakage and windowing, then decoded a phone number from a real DTMF recording with short-time spectra; built an [interactive explorer](Signals%20and%20Systems%202/Lab3_FFT_and_Touch_Tone/interactive) | Using the FFT on real data: amplitude and phase, spectral leakage, window choice and time–frequency analysis |
 | [Lab 4 – Noise and System Identification](Signals%20and%20Systems%202/Lab4_Noise_and_System_Identification) | Analysed white noise (statistics, autocorrelation, power density spectrum), fed it through the RLC filter and reconstructed the filter's amplitude and phase response from input and output alone | Measuring an unknown system's frequency response with random signals |
+
+### [Digital Signal Processing](Digital%20Signal%20Processing) – TI TMS320C6747 DSP (UniDAQ2 board)
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 2 – Radix-2 FFT and Real-Time Spectrum Analyser](Digital%20Signal%20Processing/Lab2_FFT_report%20%281%29.pdf) | Derived the butterfly equations and an 8-point FFT by hand, implemented the FFT in 16-bit fixed point, reproduced and fixed the overflow by scaling each stage by 1/2, extended it to 64 points and built a real-time spectrum analyser at 12.5 kHz | Fixed-point arithmetic and overflow on a real DSP; measured spectra matched theory within about 4 % |
+
+### [Digital Communications](Digital%20Communications) – hands-on hardware lab
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [DCL-1 – Oscilloscope and Pseudo-Random Bit Sequences](Digital%20Communications/DCL_Lab1_Report_Overleaf__1_.pdf) | Triggered and measured signals on the oscilloscope, set up a pseudo-random generator for a maximal-length sequence and verified the 64 kbit/s bit rate by measurement | Careful scope work, and not trusting a generator setting without measuring it |
+| [DCL-2 – Baseband Channel and Equalization](Digital%20Communications/DCL_Lab2_report.pdf) | Sent rectangular pulses over an RC cable model and studied how the channel distorts them | Why cables act as low-pass filters, how intersymbol interference closes the eye diagram, and how an equalizer reopens it (First Nyquist Criterion) |
+| [DCL-3 – Impulse Transmission, Synchronisation and Matched Filter](Digital%20Communications/DCL_Lab3_Report_Overleaf.pdf) | Modulated a bit sequence onto a 20 kHz carrier (OOK and BPSK), demodulated it coherently, integrated over each bit, sampled against a threshold and added noise | The full receive chain: coherent demodulation, matched filtering, synchronisation and decisions under noise |
