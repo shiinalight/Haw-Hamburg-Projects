@@ -60,3 +60,18 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | [DCL-1 – Oscilloscope and Pseudo-Random Bit Sequences](Digital%20Communications/DCL_Lab1_Report_Overleaf__1_.pdf) | Triggered and measured signals on the oscilloscope, set up a pseudo-random generator for a maximal-length sequence and verified the 64 kbit/s bit rate by measurement | Careful scope work, and not trusting a generator setting without measuring it |
 | [DCL-2 – Baseband Channel and Equalization](Digital%20Communications/DCL_Lab2_report.pdf) | Sent rectangular pulses over an RC cable model and studied how the channel distorts them | Why cables act as low-pass filters, how intersymbol interference closes the eye diagram, and how an equalizer reopens it (First Nyquist Criterion) |
 | [DCL-3 – Impulse Transmission, Synchronisation and Matched Filter](Digital%20Communications/DCL_Lab3_Report_Overleaf.pdf) | Modulated a bit sequence onto a 20 kHz carrier (OOK and BPSK), demodulated it coherently, integrated over each bit, sampled against a threshold and added noise | The full receive chain: coherent demodulation, matched filtering, synchronisation and decisions under noise |
+
+### [Electrical Engineering 1](Electrical%20Engineering%201) – circuit lab
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – Voltage and Current Measurement](Electrical%20Engineering%201/Electrical%20Engineering1%20Lab%20Report%201.pdf) | Measured voltage drop, no-load voltage and internal resistance; checked voltage dividers, current dividers and Thévenin's theorem | Using meters correctly, and calculating measurement error and correction |
+| [Lab 2 – Non-Linear Characteristics and Wheatstone Bridge](Electrical%20Engineering%201/Electrical%20Engineering1%20Lab%20Report%202.pdf) | Recorded non-linear component characteristics and balanced a Wheatstone bridge | Measuring components that don't follow Ohm's law, and precise resistance measurement with a bridge |
+| [Lab 3 – Reactive Power Compensation](Electrical%20Engineering%201/Electrical%20Engineering1%20Lab%20Repoert%203.pdf) | Measured the reactance of a capacitor and the impedance of an air coil and an iron-core coil | AC circuits with complex numbers and phasors, and the resonance condition for compensation |
+
+### [Electronics 1](Electronics%201) – component lab
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| Report 1 | Measured the series inductance of a wire resistor and the behaviour of series and parallel RLC circuits | That real components have parasitic effects, and how RLC circuits respond over frequency |
+| Reports 2–3 | Measured diode characteristics | How a diode behaves in a real circuit compared with the ideal model |
