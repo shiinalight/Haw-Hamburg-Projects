@@ -130,3 +130,13 @@ All labs build on the same project, so together they show one system growing ste
 | Project | What I did | What it taught me |
 |---|---|---|
 | [Rooster Drawing Tool](Software%20Construction%202-%20Java/Rooster) | A Swing program that draws and animates a rooster built from separate part classes, over three lab stages | Composition, aggregation and inheritance in practice, and 2D graphics with Swing |
+
+## Tools used across these labs
+
+MATLAB (Control System and Signal Processing Toolboxes) · VHDL with Vivado, GHDL and EDA Playground · C on Linux and the Raspberry Pi · Code Composer Studio on a TI DSP · Java (Swing, RMI, JMS/ActiveMQ, BlueJ) · React · PostgreSQL with pgAdmin 4 · PlantUML · LaTeX/Overleaf · oscilloscopes, function generators and multimeters
+
+## Related
+
+Microcontroller labs (TM4C1294) are in a separate repository: [shiinalight/Microcontrollers](https://github.com/shiinalight/Microcontrollers).
+
+— Nooshin Pourkamali
