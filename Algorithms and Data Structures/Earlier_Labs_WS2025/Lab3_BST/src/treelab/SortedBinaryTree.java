@@ -156,9 +156,13 @@ public class SortedBinaryTree<E> implements Iterable<Node> {
             // avoid merging a tree into itself
             return;
         }
+        // Collect the nodes first: insert() resets each node's links,
+        // which would break the iterator if we inserted while iterating.
+        java.util.List<Node> nodes = new java.util.ArrayList<>();
         for (Node n : other) {
-            // We insert the same node objects; that's fine for the lab,
-            // but 'other' is effectively "consumed" as a tree.
+            nodes.add(n);
+        }
+        for (Node n : nodes) {
             insert(n);
         }
     }
