@@ -105,3 +105,28 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | [Lab 3 – ER to Relational to SQL](Databases/Lab3) | Mapped a fitness-studio ER model to a relational model and created it in SQL | Mapping rules for composite, multivalued and derived attributes and for 1:1, 1:N and N:M relationships |
 | [Lab 4 – Flights](Databases/Lab4_Flights) | Added keys to raw flight data (93,260 rows), removed duplicates, and answered questions with subqueries, `GROUP BY`/`HAVING` and a view | Working with real, messy data and writing the same query in several equivalent ways |
 | [Practice Exam](Databases/Practice_Exam) | Team answers on normalization, SQL and a hospital ER model | Functional dependencies, anomalies and 3NF |
+
+### [Software Engineering](Software%20Engineering) – a robot vacuum monitoring app, from requirements to a distributed system
+
+All labs build on the same project, so together they show one system growing step by step.
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 2 – Requirements](Software%20Engineering/Lab2) | Wrote use cases, use-case and activity diagrams in PlantUML, a React UI prototype and a Java CLI simulation of the robot firmware for an offline voice-control feature | Requirements engineering across teams, and prototyping to check them |
+| [Lab 3 – Domain Model and Sequence Diagrams](Software%20Engineering/Lab3) | Picked a use-case cluster, built the domain model and a class model in BlueJ, and drew sequence diagrams | Going from use cases to classes and their interactions |
+| [Lab 4 – Design Patterns](Software%20Engineering/Lab4_Nooshin) | Applied Observer (robot status), Decorator (map layers for rooms and regions) and Singleton (app controller) | When each GoF pattern fits, and what it changes in the code |
+| [Lab 5 – Java RMI](Software%20Engineering/Lab5_Nooshin) | Split the demonstrator into a robot-side server and an app-side client with remote interfaces and DTOs | Client–server contracts and what changes when objects live in two JVMs |
+| [Lab 6 – Message-Oriented Middleware](Software%20Engineering/Lab6_Nooshin) | Replaced RMI with JMS messaging through an ActiveMQ broker, with build and run scripts | Asynchronous messaging and decoupling sender from receiver |
+
+### [Software Construction 1 – C](Software%20Construction%201-%20C)
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| Lab 2 | Printed a chess board's fields and solved the wheat-and-chessboard problem in several versions | Loops, formatted output and integer overflow with 64-bit types |
+| Lab 3 | Functions on GPS coordinates: hemisphere checks and distances with the haversine formula | Writing and testing small functions, and floating-point math in C |
+
+### [Software Construction 2 – Java](Software%20Construction%202-%20Java)
+
+| Project | What I did | What it taught me |
+|---|---|---|
+| [Rooster Drawing Tool](Software%20Construction%202-%20Java/Rooster) | A Swing program that draws and animates a rooster built from separate part classes, over three lab stages | Composition, aggregation and inheritance in practice, and 2D graphics with Swing |
