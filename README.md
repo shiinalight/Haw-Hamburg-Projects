@@ -95,6 +95,8 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | [Lab 3 – Search Trees](Algorithms%20and%20Data%20Structures/Lab3_Search_Trees) | Built a binary search tree with an in-order iterator and used it to prove the tree stays sorted | BST operations (insert, delete, successor) and implementing Java's `Iterator` |
 | [Lab 4 – Graphs](Algorithms%20and%20Data%20Structures/Lab4_Graphs) | Stored a weighted graph as adjacency lists, drew it in Swing, and highlighted a path found by my own algorithm | Adjacency lists vs. matrices, and turning a UML diagram into code |
 | [Harry Plotter](Algorithms%20and%20Data%20Structures/Worksheet1_HarryPlotter) | A Swing function plotter with zoom, pan, zeros/extrema and histograms | GUI programming and coordinate transforms |
+| [Earlier versions (WS 2025/26)](Algorithms%20and%20Data%20Structures/Earlier_Labs_WS2025) | Quicksort with pivot strategies and a live bar chart; two BST labs with tree merging | Pivot choice, and debugging an iterator that broke while the tree changed under it |
+| [Lecture exercises](Algorithms%20and%20Data%20Structures/Lecture_Exercises) | A list-based stack, a generic BST with JUnit 5 tests, complete trees in arrays, insertion and selection sort | Generics, unit testing, and array-based trees |
 
 ### [Databases](Databases) – PostgreSQL in pgAdmin 4
 
@@ -127,9 +129,11 @@ All labs build on the same project, so together they show one system growing ste
 
 ### [Software Construction 2 – Java](Software%20Construction%202-%20Java)
 
-| Project | What I did | What it taught me |
+| Lab | What I did | What it taught me |
 |---|---|---|
-| [Rooster Drawing Tool](Software%20Construction%202-%20Java/Rooster) | A Swing program that draws and animates a rooster built from separate part classes, over three lab stages | Composition, aggregation and inheritance in practice, and 2D graphics with Swing |
+| [Lab 1 – Rooster Model](Software%20Construction%202-%20Java/Lab1_Rooster_Model) | Drew a rooster from 10+ part classes, each with its own `drawAt(left, bottom)` | Splitting a whole into parts, composition, and drawing polygons with Java 2D |
+| [Labs 2–3 – Rooster Scene and GUI](Software%20Construction%202-%20Java/Lab2-3_Rooster_Scene_and_GUI) | Built an inheritance hierarchy three levels deep, a scene of randomly sized roosters that never overlap, and Swing buttons that change the scene ([intermediate step](Software%20Construction%202-%20Java/Lab2_Rooster_Intermediate)) | Inheritance, aggregation vs. composition, interfaces for collision checks, and Swing event handling |
+| [Lecture exercises](Software%20Construction%202-%20Java/Lecture_Exercises) | Small programs: Template Method text converters, a Decorator for car equipment, a Stroop-effect game | Applying design patterns in small, focused examples |
 
 ## Tools used across these labs
 
