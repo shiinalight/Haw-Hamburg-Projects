@@ -124,9 +124,17 @@ Dequeue empty after clear: true
 
 Deleting nodes with two children, including the root, also keeps the tree sorted: after deleting 30, its successor 35 becomes the new root.
 
+## Individual version
+
+[`individual_version/`](individual_version/) is my own version of the lab. Its dequeue and tree are **generic** (`Dequeue<E extends Comparable<E>>` built on its own `DLList<E>`), and the test program `TestLab3` checks the dequeue, every tree operation (search, min, max, `succ`, delete) and the dequeue → tree → iterator path.
+
 ## Run
 
 ```bash
 javac -d out src/lab3/*.java
 java -cp out lab3.Main
+
+# individual version
+javac -d out individual_version/src/lab3/*.java
+java -cp out lab3.TestLab3
 ```
