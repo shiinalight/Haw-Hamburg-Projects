@@ -1,6 +1,13 @@
 # 🤖 Robot Firmware Prototype
 
-**Team A — Horizontal Prototype | Lab 2**
+**Horizontal Prototypes | Lab 2**
+
+This folder has both sides of the quartet's horizontal prototype:
+
+| File | Side | What it simulates |
+|---|---|---|
+| [`Firmware/Robot.java`](Firmware/Robot.java) | Robot (Team B use cases) | The on-board firmware described below |
+| [`RobotApp.java`](RobotApp.java) | App (Team A, our team) | The app-side prototype for all Team A use cases |
 
 A simulated robot vacuum firmware covering the full use-case suite (UC-01 through UC-10). Runs as a standalone Java CLI — no hardware required.
 
@@ -63,10 +70,10 @@ This prototype simulates the on-board firmware of an autonomous cleaning robot. 
 
 ```bash
 # Compile
-javac RobotApp.java
+javac -d out Firmware/Robot.java
 
 # Run
-java RobotApp
+java -cp out Robot
 ```
 
 ---
@@ -148,8 +155,10 @@ Voice commands are processed entirely on-board — no WiFi or cloud connection r
 ## Project Structure
 
 ```
-App/
-├── RobotApp.java        # Full firmware simulation (single-file prototype)
+Firmware/
+├── Robot.java           # Full firmware simulation (single-file prototype)
+RobotApp.java            # App-side prototype (Team A)
+Prototype/               # React UI prototype
 diagrams/
 ├── UC_Diagram.png       # Use case diagram
 ├── UC03_Activity.png    # Activity diagram — Pause
