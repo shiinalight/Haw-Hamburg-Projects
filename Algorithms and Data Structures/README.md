@@ -14,6 +14,13 @@ Every data structure here is written from scratch, without `java.util` collectio
 | [Lab 3 – Search Trees](Lab3_Search_Trees/) | A binary search tree filled from a dequeue of nodes, with an in-order iterator that proves the tree is sorted | BST insert/search/delete/successor, inheritance (`DataNode extends Node`), `Iterable`/`Iterator`, stack-based in-order traversal |
 | [Lab 4 – Graphs](Lab4_Graphs/) | A weighted graph stored as adjacency lists, drawn in Swing, with a self-invented path walk highlighted in red; handed-in and improved versions | Adjacency lists vs. matrix, undirected edges stored twice, greedy walk with a visited set, inheritance (`VisualNode extends Node`) |
 
+## More
+
+| Folder | What it is |
+|---|---|
+| [Earlier_Labs_WS2025](Earlier_Labs_WS2025/) | My earlier versions from winter semester 2025/26: quicksort with pivot strategies, and two binary search tree labs with tree merging |
+| [Lecture_Exercises](Lecture_Exercises/) | Small lecture programs: a list-based stack, a generic BST with JUnit tests, complete trees in arrays, insertion and selection sort |
+
 ## What the course covered
 
 | Topic | Contents |
