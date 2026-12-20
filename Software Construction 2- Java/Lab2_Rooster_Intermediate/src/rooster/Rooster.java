@@ -1,6 +1,5 @@
 package rooster;
 
-import teachingJavaByDrawing.LocatedRectangle;
 import java.awt.Point;
 import java.awt.Graphics;
 
