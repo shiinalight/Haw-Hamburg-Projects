@@ -17,3 +17,12 @@ Most labs were done in teams of two to four; my lab partners are named in each l
 | Object-oriented design and design patterns | [Software Engineering](Software%20Engineering) Labs 3–6, [Algorithms and Data Structures](Algorithms%20and%20Data%20Structures) |
 | Distributed systems | [Software Engineering](Software%20Engineering) Lab 5 (Java RMI) and Lab 6 (JMS with ActiveMQ) |
 | SQL and data modelling | [Databases](Databases): ER → relational mapping, joins, subqueries, aggregation and views on a 93,000-row flight dataset |
+
+## Hardware, electronics and signals
+
+### [Digital Design](Digital%20Design) – VHDL, Vivado, Artix-7 FPGA
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 2 – VHDL Essentials](Digital%20Design/Lab2_VHDL_Essentials) | Turned a gate-level schematic into Boolean equations, a VHDL design module and a testbench; checked it with behavioral simulation in Vivado | The basic VHDL flow: entity/architecture, multi-bit ports, writing a testbench and comparing simulation against hand-derived values |
+| [Lab 3 – Basic Arithmetic and Status Flags](Digital%20Design/Lab3_Basic_Arithmetic_and_Status_Flags) | Built an 8-bit ripple-carry adder from full adders, extended it to an adder/subtractor with C, V, N and Z flags, ran it on the MODSYS 2.0 board and checked all 256 × 256 × 2 inputs with an exhaustive testbench | Two's-complement arithmetic and overflow, pin constraints (`.xdc`), getting a design onto real hardware, and reading Vivado timing reports to find the critical path |
