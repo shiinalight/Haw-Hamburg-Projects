@@ -75,3 +75,13 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 |---|---|---|
 | Report 1 | Measured the series inductance of a wire resistor and the behaviour of series and parallel RLC circuits | That real components have parasitic effects, and how RLC circuits respond over frequency |
 | Reports 2–3 | Measured diode characteristics | How a diode behaves in a real circuit compared with the ideal model |
+
+## Software
+
+### [Operating Systems](Operating%20Systems) – C on Linux and the Raspberry Pi 5
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – GPIO Register Access](Operating%20Systems/Lab1_GPIO_Register_Access) | Toggled GPIO 24 of a Pi 5 once by writing straight into the RP1 chip's memory-mapped registers (19.9955 MHz on the scope) and once through bash + libgpiod (967.53 Hz) | How a pin is really driven on the Pi 5, and where the factor of about 20,000 goes: processes, system calls and the driver stack |
+| [Lab 2 – Processes, Scheduling and Locking](Operating%20Systems/Lab2_Processes_Scheduling_and_Locking) | Watched the scheduler split the CPU between forked processes, changed priorities with `nice`, loaded all 12 threads, and protected a shared file with a lock file, `flock()` and `fcntl()` | Buffered vs. unbuffered output, scheduling under load, race conditions and why kernel locks beat hand-made lock files |
+| [Lab 3 – IPC and Client–Server](Operating%20Systems/Lab3_IPC_and_Client_Server) | Reloaded a program's config with signals, passed data through POSIX message queues, and turned a `stdin → file` program into a TCP service with xinetd; ended with a messenger between all Pis in the lab | The main Linux IPC mechanisms and how much of a network service the OS can do for you |
