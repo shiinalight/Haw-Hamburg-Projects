@@ -26,3 +26,23 @@ Most labs were done in teams of two to four; my lab partners are named in each l
 |---|---|---|
 | [Lab 2 – VHDL Essentials](Digital%20Design/Lab2_VHDL_Essentials) | Turned a gate-level schematic into Boolean equations, a VHDL design module and a testbench; checked it with behavioral simulation in Vivado | The basic VHDL flow: entity/architecture, multi-bit ports, writing a testbench and comparing simulation against hand-derived values |
 | [Lab 3 – Basic Arithmetic and Status Flags](Digital%20Design/Lab3_Basic_Arithmetic_and_Status_Flags) | Built an 8-bit ripple-carry adder from full adders, extended it to an adder/subtractor with C, V, N and Z flags, ran it on the MODSYS 2.0 board and checked all 256 × 256 × 2 inputs with an exhaustive testbench | Two's-complement arithmetic and overflow, pin constraints (`.xdc`), getting a design onto real hardware, and reading Vivado timing reports to find the critical path |
+
+### [Signals and Systems 1](Signals%20and%20Systems%201) – MATLAB
+
+All four labs model the same RC low-pass and RLC resonant circuit, each time from a different angle.
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – RC Pulse Response](Signals%20and%20Systems%201/Lab1_RC_Pulse_Response) | Solved the RC low-pass analytically for a step, a delayed step and a rectangular pulse, and compared with MATLAB | Time invariance, and why a narrow pulse with constant area approaches the impulse response |
+| [Lab 2 – State Space](Signals%20and%20Systems%201/Lab2_State_Space_Time_Domain) | Built state-space models of the RC and RLC circuits and computed impulse, step and arbitrary-input responses | Describing first- and second-order systems in state space with the Control System Toolbox |
+| [Lab 3 – Transfer Functions](Signals%20and%20Systems%201/Lab3_Transfer_Functions_Feedback) | Derived transfer functions, poles and stability, combined both circuits in a feedback loop, applied the initial and final value theorems | Working in the s-domain and cross-checking it against the time-domain results |
+| [Lab 4 – Bode Plots](Signals%20and%20Systems%201/Lab4_Bode_Frequency_Response) | Computed frequency responses and cut-off frequencies, turned the low-pass into a high-pass, tuned the RLC circuit for resonance | Reading and drawing Bode diagrams, and how component values shape a filter |
+
+### [Signals and Systems 2](Signals%20and%20Systems%202) – MATLAB
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – Sampling and Discretization](Signals%20and%20Systems%202/Lab1_Sampling_and_Discretization) | Sampled and reconstructed a band-limited signal, forced aliasing, and discretized the RC/RLC models by hand and with `c2d` | The Nyquist limit in practice, sinc reconstruction, and why backward Euler is less accurate than zero-order hold |
+| [Lab 2 – s- and z-Domain](Signals%20and%20Systems%202/Lab2_s_and_z_Domain) | Placed poles and zeros in the s-plane and z-plane and linked the two through $z = e^{sT_s}$ | How pole positions decide stability, oscillation and decay in continuous and discrete time |
+| [Lab 3 – FFT and Touch-Tone](Signals%20and%20Systems%202/Lab3_FFT_and_Touch_Tone) | Predicted FFT spectra of test signals by hand, studied leakage and windowing, then decoded a phone number from a real DTMF recording with short-time spectra; built an [interactive explorer](Signals%20and%20Systems%202/Lab3_FFT_and_Touch_Tone/interactive) | Using the FFT on real data: amplitude and phase, spectral leakage, window choice and time–frequency analysis |
+| [Lab 4 – Noise and System Identification](Signals%20and%20Systems%202/Lab4_Noise_and_System_Identification) | Analysed white noise (statistics, autocorrelation, power density spectrum), fed it through the RLC filter and reconstructed the filter's amplitude and phase response from input and output alone | Measuring an unknown system's frequency response with random signals |
