@@ -85,3 +85,23 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | [Lab 1 – GPIO Register Access](Operating%20Systems/Lab1_GPIO_Register_Access) | Toggled GPIO 24 of a Pi 5 once by writing straight into the RP1 chip's memory-mapped registers (19.9955 MHz on the scope) and once through bash + libgpiod (967.53 Hz) | How a pin is really driven on the Pi 5, and where the factor of about 20,000 goes: processes, system calls and the driver stack |
 | [Lab 2 – Processes, Scheduling and Locking](Operating%20Systems/Lab2_Processes_Scheduling_and_Locking) | Watched the scheduler split the CPU between forked processes, changed priorities with `nice`, loaded all 12 threads, and protected a shared file with a lock file, `flock()` and `fcntl()` | Buffered vs. unbuffered output, scheduling under load, race conditions and why kernel locks beat hand-made lock files |
 | [Lab 3 – IPC and Client–Server](Operating%20Systems/Lab3_IPC_and_Client_Server) | Reloaded a program's config with signals, passed data through POSIX message queues, and turned a `stdin → file` program into a TCP service with xinetd; ended with a messenger between all Pis in the lab | The main Linux IPC mechanisms and how much of a network service the OS can do for you |
+
+### [Algorithms and Data Structures](Algorithms%20and%20Data%20Structures) – Java, no `java.util` collections
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – Elementary Data Structures](Algorithms%20and%20Data%20Structures/Lab1_Elementary_Data_Structures) | Wrote a doubly linked list, a dequeue on top of it and a stack, plus conversions between them | Pointer edge cases (empty list, last element) and composition over duplicated logic |
+| [Lab 2 – Dequeue Sort](Algorithms%20and%20Data%20Structures/Lab2_Dequeue_Sort) | Invented a sorting algorithm that may only use dequeues as temporary storage | Designing an algorithm under strict constraints and reasoning about its cost |
+| [Lab 3 – Search Trees](Algorithms%20and%20Data%20Structures/Lab3_Search_Trees) | Built a binary search tree with an in-order iterator and used it to prove the tree stays sorted | BST operations (insert, delete, successor) and implementing Java's `Iterator` |
+| [Lab 4 – Graphs](Algorithms%20and%20Data%20Structures/Lab4_Graphs) | Stored a weighted graph as adjacency lists, drew it in Swing, and highlighted a path found by my own algorithm | Adjacency lists vs. matrices, and turning a UML diagram into code |
+| [Harry Plotter](Algorithms%20and%20Data%20Structures/Worksheet1_HarryPlotter) | A Swing function plotter with zoom, pan, zeros/extrema and histograms | GUI programming and coordinate transforms |
+
+### [Databases](Databases) – PostgreSQL in pgAdmin 4
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – Getting Started](Databases/Lab1) | Set up PostgreSQL 18 with pgAdmin 4, created and queried first tables | Basic table design and choosing data types (e.g. `bigint` for populations) |
+| [Lab 2 – Joins and Set Operations](Databases/Lab2) | Queried recipe and country databases with `JOIN`, `UNION`, `INTERSECT`, `EXCEPT`, and wrote requirements questions for a customer | Combining tables, and starting a data model from customer requirements |
+| [Lab 3 – ER to Relational to SQL](Databases/Lab3) | Mapped a fitness-studio ER model to a relational model and created it in SQL | Mapping rules for composite, multivalued and derived attributes and for 1:1, 1:N and N:M relationships |
+| [Lab 4 – Flights](Databases/Lab4_Flights) | Added keys to raw flight data (93,260 rows), removed duplicates, and answered questions with subqueries, `GROUP BY`/`HAVING` and a view | Working with real, messy data and writing the same query in several equivalent ways |
+| [Practice Exam](Databases/Practice_Exam) | Team answers on normalization, SQL and a hospital ER model | Functional dependencies, anomalies and 3NF |
