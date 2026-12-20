@@ -1,6 +1,5 @@
-package tree;
+package lab3ir;
 
-import data.Student;
 
 public class StudentItem extends Node {
     private Student studentData;

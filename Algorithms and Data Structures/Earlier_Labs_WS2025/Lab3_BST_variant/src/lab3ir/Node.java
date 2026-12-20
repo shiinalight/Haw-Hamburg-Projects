@@ -1,4 +1,4 @@
-package tree;
+package lab3ir;
 
 public class Node {
     private Node parent;

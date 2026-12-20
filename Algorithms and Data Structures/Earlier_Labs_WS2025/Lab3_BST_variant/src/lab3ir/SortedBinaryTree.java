@@ -1,4 +1,4 @@
-package tree;
+package lab3ir;
 
 import java.util.Iterator;
 

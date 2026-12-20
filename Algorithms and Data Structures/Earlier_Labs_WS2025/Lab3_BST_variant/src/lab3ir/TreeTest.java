@@ -1,8 +1,11 @@
-package tree;
+package lab3ir;
 
-import data.Student;
 
 public class TreeTest {
+    public static void main(String[] args) {
+        new TreeTest().start();
+    }
+
     public void start() {
         SortedBinaryTree<Node> classA = new SortedBinaryTree<>();
         classA.insert(new StudentItem(new Student("Alice", 10)));
