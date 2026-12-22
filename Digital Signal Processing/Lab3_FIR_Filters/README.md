@@ -4,8 +4,9 @@ Two equiripple lowpass filters and a complementary highpass, designed in MATLAB,
 
 **Group 6:** Faizul Ahmed Robin, Nooshin Pourkamali · **Lab session:** 14 December 2026
 
-**Full report:** [`Lab3_FIR_report.pdf`](Lab3_FIR_report.pdf)
-**MATLAB:** [`FIR_lab.m`](matlab/FIR_lab.m) · **C:** [`fir_lab_lp1_hp.c`](src/fir_lab_lp1_hp.c) · [`fir_lab_lp2_accumulator.c`](src/fir_lab_lp2_accumulator.c)
+**Full report:** [`Lab3_FIR_report.pdf`](Lab3_FIR_report.pdf)  
+**MATLAB:** [`FIR_lab.m`](matlab/FIR_lab.m) · **C:** [`fir_lab_lp1_hp.c`](src/fir_lab_lp1_hp.c) · [`fir_lab_lp2_accumulator.c`](src/fir_lab_lp2_accumulator.c)  
+**Coefficients:** [`FIR_LP1.h`](src/FIR_LP1.h) · [`FIR_LP2.h`](src/FIR_LP2.h) · [`FIR_HP.h`](src/FIR_HP.h)  
 **Tools:** MATLAB (`firpmord`, `firpm`), Code Composer Studio, UniDAQ2 board, R&S UPV audio analyser
 
 ![Measured amplitude responses of the highpass (green) and lowpass 1 (yellow)](figures/measured_lp1_hp.png)
@@ -34,7 +35,8 @@ Two equiripple lowpass filters and a complementary highpass, designed in MATLAB,
 Lab3_FIR_Filters/
 ├── Lab3_FIR_report.pdf   full lab report
 ├── matlab/               FIR_lab.m: design, quantisation, plots, C header export
-├── src/                  interrupt routines for LP1 + highpass and for LP2
+│                         write_coeff.m: writes one coefficient array (provided by the course)
+├── src/                  interrupt routines and the generated coefficient headers
 └── figures/              simulation plots, analyser screenshots, CCS profiling
 ```
 
@@ -138,8 +140,8 @@ With the ADC copied straight to the DAC, the response is almost flat up to 25 kH
 
 ## Running it
 
-1. Run `matlab/FIR_lab.m` (Signal Processing Toolbox). It prints the specification check, draws the plots and writes `FIR_LP1.h`, `FIR_LP2.h` and `FIR_HP.h`. It needs `write_coeff.m` from the lab script (Listing 3.1), which is not included here.
+1. The coefficient headers are already in `src/`. To generate them again, run `FIR_lab.m` from the `matlab/` folder (needs the Signal Processing Toolbox). It also prints the specification check and draws the plots.
 2. In the CCS project `adda_simple`, set `ADC_DIV` and `DAC_DIV` to 4 (100 kHz / 4 = 25 kHz).
-3. Put one of the files from `src/` into `main_adda_simple_Lab.c` in place of its globals and `adcInt()`, and add the header files.
+3. Put one of the files from `src/` into `main_adda_simple_Lab.c` in place of its globals and `adcInt()`, and copy the matching `.h` files into the project.
 
-The files in `src/` contain only the parts written for this lab. The board starter code belongs to the course and is not included.
+The C files contain only the parts written for this lab; the board starter code belongs to the course and is not included. `FIR_lab.m` is a tidier version of the script printed in the report's appendix, with the same specification and design method.
