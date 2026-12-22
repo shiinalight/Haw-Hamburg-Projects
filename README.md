@@ -11,7 +11,7 @@ Most labs were done in teams of two to four; my lab partners are named in each l
 |---|---|
 | VHDL and FPGA work | [Digital Design – Lab 3](Digital%20Design/Lab3_Basic_Arithmetic_and_Status_Flags): 8-bit adder/subtractor with status flags on an Artix-7, with timing analysis |
 | Low-level C and embedded Linux | [Operating Systems – Lab 1](Operating%20Systems/Lab1_GPIO_Register_Access): Raspberry Pi 5 GPIO through memory-mapped registers, measured on the scope |
-| DSP on real hardware | [Digital Signal Processing](Digital%20Signal%20Processing): fixed-point radix-2 FFT and a real-time spectrum analyser on a TI C6747 DSP |
+| DSP on real hardware | [Digital Signal Processing](Digital%20Signal%20Processing): fixed-point radix-2 FFT, a real-time spectrum analyser and [real-time FIR filters](Digital%20Signal%20Processing/Lab3_FIR_Filters) on a TI C6747 DSP |
 | Signal processing in MATLAB | [Signals and Systems 2](Signals%20and%20Systems%202): sampling and aliasing, DTMF decoding with the FFT, system identification with white noise |
 | Lab measurement and reporting | [Digital Communications](Digital%20Communications), [Electrical Engineering 1](Electrical%20Engineering%201), [Electronics 1](Electronics%201) |
 | Object-oriented design and design patterns | [Software Engineering](Software%20Engineering) Labs 3–6, [Algorithms and Data Structures](Algorithms%20and%20Data%20Structures) |
@@ -52,6 +52,7 @@ All four labs model the same RC low-pass and RLC resonant circuit, each time fro
 | Lab | What I did | What it taught me |
 |---|---|---|
 | [Lab 2 – Radix-2 FFT and Real-Time Spectrum Analyser](Digital%20Signal%20Processing/Lab2_FFT_report%20%281%29.pdf) | Derived the butterfly equations and an 8-point FFT by hand, implemented the FFT in 16-bit fixed point, reproduced and fixed the overflow by scaling each stage by 1/2, extended it to 64 points and built a real-time spectrum analyser at 12.5 kHz | Fixed-point arithmetic and overflow on a real DSP; measured spectra matched theory within about 4 % |
+| [Lab 3 – Real-Time FIR Filters](Digital%20Signal%20Processing/Lab3_FIR_Filters) | Designed two equiripple lowpass filters and a complementary highpass in MATLAB, quantised them to Q15, ran them in C at 25 kHz with a circular buffer, measured them with an audio analyser and profiled the code (about 22 % CPU load for two 67-tap filters) | How coefficient and accumulator word length limit the stopband: 16-bit coefficients hold an 80 dB design at about 70 dB, and a 16-bit accumulator costs another 12–15 dB |
 
 ### [Digital Communications](Digital%20Communications) – hands-on hardware lab
 
