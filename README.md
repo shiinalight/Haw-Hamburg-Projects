@@ -9,8 +9,9 @@ Most labs were done in teams of two to four; my lab partners are named in each l
 
 | If you're looking for… | Start here |
 |---|---|
+| Bare-metal C on a microcontroller | [Microcontrollers – Lab 3](Microcontrollers/Lab%203%20interrupt%20based%20distance%20measurement): interrupt-driven distance measurement on an ARM Cortex-M4F with direct register access, no polling |
 | VHDL and FPGA work | [Digital Design – Lab 3](Digital%20Design/Lab3_Basic_Arithmetic_and_Status_Flags): 8-bit adder/subtractor with status flags on an Artix-7, with timing analysis |
-| Low-level C and embedded Linux | [Operating Systems – Lab 1](Operating%20Systems/Lab1_GPIO_Register_Access): Raspberry Pi 5 GPIO through memory-mapped registers, measured on the scope |
+| Embedded Linux | [Operating Systems – Lab 1](Operating%20Systems/Lab1_GPIO_Register_Access): Raspberry Pi 5 GPIO through memory-mapped registers, measured on the scope |
 | DSP on real hardware | [Digital Signal Processing](Digital%20Signal%20Processing): fixed-point radix-2 FFT, a real-time spectrum analyser and [real-time FIR filters](Digital%20Signal%20Processing/Lab3_FIR_Filters) on a TI C6747 DSP |
 | Signal processing in MATLAB | [Signals and Systems 2](Signals%20and%20Systems%202): sampling and aliasing, DTMF decoding with the FFT, system identification with white noise |
 | Lab measurement and reporting | [Digital Communications](Digital%20Communications), [Electrical Engineering 1](Electrical%20Engineering%201), [Electronics 1](Electronics%201) |
@@ -19,6 +20,15 @@ Most labs were done in teams of two to four; my lab partners are named in each l
 | SQL and data modelling | [Databases](Databases): ER → relational mapping, joins, subqueries, aggregation and views on a 93,000-row flight dataset |
 
 ## Hardware, electronics and signals
+
+### [Microcontrollers](Microcontrollers) – bare-metal C on the TI TM4C1294 (ARM Cortex-M4F)
+
+| Lab | What I did | What it taught me |
+|---|---|---|
+| [Lab 1 – GPIO, Keypad and BCD Display](Microcontrollers/Lab1) | Scanned a 4×4 hex keypad, detected multiple key presses and showed the key on a 7-segment display | GPIO configuration through registers, matrix scanning and debouncing |
+| [Lab 2 – Ultrasonic Sensor and LED Pendulum](Microcontrollers/Lab%202%20ultrasonic%20sensor%20and%20LED%20pendulum) | Triggered an HC-SR04 sensor, measured the echo time and showed the distance on an LED pendulum | Generating and timing signals with Timer0, and checking them on an oscilloscope |
+| [Lab 3 – Interrupt-Based Distance Measurement](Microcontrollers/Lab%203%20interrupt%20based%20distance%20measurement) | Rebuilt Lab 2 without any polling: timers and GPIO edges trigger the ISRs | NVIC and vector table, timer and edge interrupts, sharing data through `volatile`, double buffering |
+| [Lab 4 – UART Communication](Microcontrollers/Lab%204%20UART%20communication) | Talked to a PC terminal over UART6, read text lines and decoded `led+2`-style commands to switch LEDs | UART frames, baud-rate divisors, parity and stop bits, pin muxing and string parsing |
 
 ### [Digital Design](Digital%20Design) – VHDL, Vivado, Artix-7 FPGA
 
@@ -138,10 +148,6 @@ All labs build on the same project, so together they show one system growing ste
 
 ## Tools used across these labs
 
-MATLAB (Control System and Signal Processing Toolboxes) · VHDL with Vivado, GHDL and EDA Playground · C on Linux and the Raspberry Pi · Code Composer Studio on a TI DSP · Java (Swing, RMI, JMS/ActiveMQ, BlueJ) · React · PostgreSQL with pgAdmin 4 · PlantUML · LaTeX/Overleaf · oscilloscopes, function generators and multimeters
-
-## Related
-
-Microcontroller labs (TM4C1294) are in a separate repository: [shiinalight/Microcontrollers](https://github.com/shiinalight/Microcontrollers).
+MATLAB (Control System and Signal Processing Toolboxes) · VHDL with Vivado, GHDL and EDA Playground · C on Linux and the Raspberry Pi · Code Composer Studio on a TI DSP and a TM4C1294 LaunchPad · Java (Swing, RMI, JMS/ActiveMQ, BlueJ) · React · PostgreSQL with pgAdmin 4 · PlantUML · LaTeX/Overleaf · oscilloscopes, function generators and multimeters
 
 — Nooshin Pourkamali
