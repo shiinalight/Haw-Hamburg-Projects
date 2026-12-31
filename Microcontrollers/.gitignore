@@ -1,0 +1,9 @@
+Debug/
+Release/
+.metadata/
+*.log
+*.out
+*.obj
+*.d
+*.map
+ .DS_Store
